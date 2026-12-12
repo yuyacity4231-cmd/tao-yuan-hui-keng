@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>桃源回坑助手 · 国服新手/回坑攻略</title>
+    <style>
+      :root {
+        --bg: #f6f7f3;
+        --surface: #ffffff;
+        --ink: #23281f;
+        --ink-soft: #6a7060;
+        --line: #e3e6dc;
+        --accent: #4a7c59;
+        --accent-dark: #356345;
+        --accent-soft: #e9f0e4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #191b16;
+          --surface: #23261e;
+          --ink: #eceee4;
+          --ink-soft: #a3a892;
+          --line: #3a3d31;
+          --accent: #8fbc97;
+          --accent-dark: #a8d0b0;
+          --accent-soft: #2c3827;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        line-height: 1.6;
+        font-size: 15.5px;
+      }
+      .wrap { max-width: 1280px; margin: 0 auto; padding: 16px 16px 40px; }
+
+      header.page-head h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .02em; }
+      header.page-head p { margin: 2px 0 0; color: var(--ink-soft); font-size: 13.5px; }
+
+      /* ---------- anchor nav ---------- */
+      nav.anchors {
+        position: sticky; top: 0; z-index: 20;
+        display: flex; gap: 6px; flex-wrap: wrap;
+        margin: 14px -16px 0; padding: 8px 16px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      nav.anchors a {
+        padding: 5px 13px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink); font-size: 14px; text-decoration: none;
+        min-height: 34px; display: inline-flex; align-items: center;
+      }
+      nav.anchors a:active { background: var(--accent-soft); }
+
+      /* ---------- quick zone (compact) ---------- */
+      .quick { margin-top: 14px; display: grid; gap: 10px; }
+      @media (min-width: 860px) { .quick { grid-template-columns: 1.1fr 1.3fr 1fr; } }
+      .block {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 13px 15px;
+      }
+      .block .label { font-size: 12.5px; color: var(--ink-soft); margin-bottom: 5px; }
+      .code-text { font-size: 16.5px; font-weight: 700; letter-spacing: .02em; display: block; }
+      .copy-btn {
+        margin-top: 8px; min-height: 42px; width: 100%;
+        border: 0; border-radius: 8px;
+        background: var(--accent); color: #fff;
+        font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit;
+      }
+      .copy-btn.done { background: var(--accent-dark); }
+      .rewards { margin-top: 7px; font-size: 12.5px; color: var(--ink-soft); }
+      .code-item { padding: 7px 0; }
+      .code-item + .code-item { border-top: 1px solid var(--line); }
+      .code-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .code-row .code-text { font-size: 15.5px; }
+      .code-row .copy-btn { margin-top: 0; width: auto; min-height: 38px; padding: 6px 14px; flex: 0 0 auto; font-size: 14px; }
+      .code-item .rewards { margin-top: 3px; }
+      .act-row {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+        padding: 6px 0;
+      }
+      .act-row + .act-row { border-top: 1px solid var(--line); }
+      .act-row .a-name { font-weight: 600; font-size: 14.5px; }
+      .act-row .a-date { font-size: 12px; color: var(--ink-soft); display: block; }
+      .countdown { font-size: 13.5px; font-weight: 700; color: var(--accent-dark); white-space: nowrap; }
+      .countdown.dim { color: var(--ink-soft); font-weight: 400; }
+      .search-input {
+        width: 100%; min-height: 44px; padding: 9px 12px;
+        border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface); color: var(--ink); font-size: 15.5px;
+        font-family: inherit;
+      }
+      .search-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .hint { font-size: 12.5px; color: var(--ink-soft); margin-top: 6px; }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 18px; scroll-margin-top: 64px; }
+      h2.sec { margin: 0 0 2px; font-size: 18.5px; font-weight: 700; }
+      .sec-sub { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 12px; }
+      .note { font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
+      .muted { color: var(--ink-soft); font-size: 13.5px; }
+
+      /* egg yolk highlight */
+      .highlight {
+        background: var(--accent-soft);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+      }
+      .highlight h3 { margin: 0 0 4px; font-size: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .tag-hot {
+        font-size: 12px; font-weight: 700; color: var(--accent-dark);
+        border: 1px solid var(--accent); border-radius: 999px; padding: 0 8px;
+      }
+      .highlight p { margin: 4px 0; font-size: 14px; }
+      .highlight .formula { font-size: 16px; font-weight: 700; color: var(--accent-dark); margin: 6px 0 2px; }
+      .highlight ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; }
+      .highlight ul li { margin: 2px 0; }
+
+      /* urgent event section */
+      .urgent {
+        background: var(--accent-soft);
+        border: 1px solid var(--accent);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .urgent h2 { margin: 0 0 2px; font-size: 18.5px; font-weight: 700; }
+      .urgent .u-sub { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 10px; }
+      ul.todo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 6px; }
+      @media (min-width: 800px) { ul.todo { grid-template-columns: 1fr 1fr; } }
+      ul.todo li {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 12px 9px 38px;
+        position: relative;
+        font-size: 14px;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      ul.todo li::before {
+        content: "";
+        position: absolute; left: 12px; top: 12px;
+        width: 15px; height: 15px;
+        border: 2px solid var(--accent); border-radius: 4px;
+        background: var(--surface);
+      }
+      ul.todo li.done { color: var(--ink-soft); }
+      ul.todo li.done::before { background: var(--accent); }
+      ul.todo li.done::after {
+        content: "✓";
+        position: absolute; left: 15.5px; top: 9px;
+        font-size: 13px; font-weight: 700; color: #fff;
+      }
+      ul.todo li b { font-size: 14.5px; }
+
+      /* level filters */
+      .level-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+      .level-filters button {
+        min-height: 36px; padding: 4px 14px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink); font-size: 14px; cursor: pointer; font-family: inherit;
+      }
+      .level-filters button.active {
+        background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700;
+      }
+      .recipe-count { font-size: 13px; color: var(--ink-soft); margin: 6px 2px 10px; }
+
+      /* recipe cards */
+      .recipe-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      @media (min-width: 400px) { .recipe-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 900px) { .recipe-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (min-width: 1200px) { .recipe-grid { grid-template-columns: repeat(4, 1fr); } }
+      .recipe-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 13px;
+      }
+      .recipe-card .r-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+      .recipe-card .r-name { font-weight: 700; font-size: 15.5px; }
+      .recipe-card .r-lv { flex: 0 0 auto; font-size: 12px; color: var(--ink-soft); }
+      .recipe-card .r-ings { margin-top: 3px; font-size: 13.5px; color: var(--ink-soft); }
+      .ing-tag {
+        font: inherit; font-size: 13.5px; color: var(--ink);
+        background: none; border: 0; padding: 2px 1px; margin: 0;
+        cursor: pointer; text-decoration: underline;
+        text-decoration-color: var(--line); text-underline-offset: 3px;
+        min-height: 28px;
+      }
+      .ing-tag:active { color: var(--accent-dark); }
+      .empty-box {
+        text-align: center; color: var(--ink-soft); font-size: 14.5px;
+        padding: 20px 10px; border: 1px dashed var(--line); border-radius: 8px;
+        background: var(--surface);
+      }
+      .clear-filter {
+        margin-top: 10px; min-height: 40px; padding: 6px 18px;
+        border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface); color: var(--ink); font-size: 14.5px; cursor: pointer;
+        font-family: inherit;
+      }
+
+      /* villager cards */
+      .villager-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+      @media (min-width: 400px) { .villager-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 900px) { .villager-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (min-width: 1200px) { .villager-grid { grid-template-columns: repeat(4, 1fr); } }
+      .villager-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 8px; padding: 10px 13px;
+      }
+      .villager-card .v-name { font-weight: 700; font-size: 15.5px; margin-bottom: 2px; }
+      .villager-card .v-likes { font-size: 13.5px; color: var(--ink-soft); }
+
+      /* fishing table */
+      .table-scroll { margin-top: 10px; }
+      table.fish { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      table.fish th, table.fish td { text-align: left; padding: 9px 12px; vertical-align: top; }
+      table.fish th { font-size: 13px; color: var(--ink-soft); font-weight: 600; border-bottom: 1px solid var(--line); }
+      table.fish tr + tr td { border-top: 1px solid var(--line); }
+      table.fish td.spot { font-weight: 700; }
+      table.fish td.spot span { display: block; font-weight: 400; font-size: 12px; color: var(--ink-soft); }
+      @media (max-width: 640px) {
+        table.fish, table.fish tbody, table.fish tr, table.fish td { display: block; width: 100%; }
+        table.fish thead { display: none; }
+        table.fish td { padding: 4px 12px; border-top: 0 !important; }
+        table.fish td.spot { padding-top: 10px; }
+        table.fish td:last-child { padding-bottom: 10px; }
+        table.fish tr + tr { border-top: 1px solid var(--line); }
+      }
+
+      /* tip cards */
+      .tip-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      @media (min-width: 620px) { .tip-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1100px) { .tip-grid { grid-template-columns: repeat(3, 1fr); } }
+      .tip-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 8px; padding: 11px 14px; font-size: 14px;
+      }
+      .tip-card b.t { display: block; font-size: 15px; margin-bottom: 3px; }
+      .tip-card p { margin: 3px 0; }
+      .two-col { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      @media (min-width: 700px) { .two-col { grid-template-columns: 1fr 1fr; } }
+
+      /* unlock timeline */
+      .unlock-list { display: grid; grid-template-columns: 1fr; gap: 6px; }
+      @media (min-width: 700px) { .unlock-list { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1100px) { .unlock-list { grid-template-columns: repeat(3, 1fr); } }
+      .unlock-row {
+        display: flex; gap: 10px; align-items: baseline;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 8px; padding: 8px 12px;
+      }
+      .unlock-row .lv-badge {
+        flex: 0 0 auto; font-weight: 700; font-size: 13px; color: var(--accent-dark);
+        background: var(--accent-soft); border-radius: 6px; padding: 1px 8px; white-space: nowrap;
+      }
+      .unlock-row .u-main { font-size: 14px; }
+      .unlock-row .u-main b { font-size: 14.5px; }
+      .unlock-row .u-main span { color: var(--ink-soft); font-size: 12.5px; }
+      .unlock-row.soon { border-color: var(--accent); background: var(--accent-soft); }
+      .tag-soon {
+        flex: 0 0 auto; margin-left: auto; font-size: 12px; font-weight: 700;
+        color: var(--accent-dark); white-space: nowrap;
+      }
+
+      /* checklist */
+      ul.check { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
+      @media (min-width: 700px) { ul.check { grid-template-columns: 1fr 1fr; column-gap: 22px; } }
+      ul.check li { padding: 7px 0 7px 20px; position: relative; font-size: 14.5px; }
+      ul.check li + li { border-top: 1px solid var(--line); }
+      @media (min-width: 700px) { ul.check li:nth-child(2) { border-top: 0; } }
+      ul.check li::before {
+        content: ""; position: absolute; left: 2px; top: 14px;
+        width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      }
+      ul.check li span { display: block; font-size: 12.5px; color: var(--ink-soft); }
+      .panel {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 14px 16px;
+      }
+      .panel h3 { margin: 0 0 8px; font-size: 15.5px; }
+      .panel p { margin: 5px 0; font-size: 14px; }
+      .panel ul.plain { margin: 4px 0; padding-left: 18px; font-size: 14px; }
+      .panel ul.plain li { margin: 3px 0; }
+
+      .row-line {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+        padding: 8px 0;
+      }
+      .row-line + .row-line { border-top: 1px solid var(--line); }
+      .row-line .r-main b { font-size: 14.5px; }
+      .row-line .r-main span { display: block; font-size: 12.5px; color: var(--ink-soft); }
+      .row-line .r-side { flex: 0 0 auto; font-size: 13.5px; color: var(--accent-dark); font-weight: 600; white-space: nowrap; }
+
+      footer {
+        margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line);
+        color: var(--ink-soft); font-size: 13px;
+      }
+      footer a { color: var(--accent-dark); font-weight: 600; }
+      footer p { margin: 5px 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="page-head">
+        <h1>桃源回坑助手</h1>
+        <p>国服新手 / 回坑速查 · 口令码、活动、食谱、村民喜好、钓鱼、解锁表都在这一页</p>
+      </header>
+
+      <nav class="anchors" aria-label="板块导航">
+        <a href="#codes">口令码</a>
+        <a href="#level16">16级</a>
+        <a href="#zhixian">织线成画</a>
+        <a href="#recipes">食谱</a>
+        <a href="#villagers">村民喜好</a>
+        <a href="#fishing">钓鱼</a>
+        <a href="#money">赚钱</a>
+        <a href="#unlocks">解锁表</a>
+        <a href="#daily">每日清单</a>
+      </nav>
+
+      <!-- ===== quick zone ===== -->
+      <div class="quick" id="codes">
+
+        <div class="block">
+          <div class="label">口令码 · 头像 → 设置 → 政策 → 兑换码</div>
+          <div class="code-item">
+            <div class="code-row">
+              <span class="code-text">九色鹿来桃源过日子了</span>
+              <button type="button" class="copy-btn" data-code="九色鹿来桃源过日子了">复制</button>
+            </div>
+            <div class="rewards">最新口令（12月12日核对）· 玥琅 ×300 · 精致鱼饵 ×2 · 喵鲜包 ×2 · 汪肉鲜 ×2</div>
+          </div>
+          <div class="code-item">
+            <div class="code-row">
+              <span class="code-text">和萝一起好好吃饭</span>
+              <button type="button" class="copy-btn" data-code="和萝一起好好吃饭">复制</button>
+            </div>
+            <div class="rewards">12月3日官方客服帖 · 奖励以游戏内到账为准</div>
+          </div>
+          <div class="code-item">
+            <div class="code-row">
+              <span class="code-text">看看你的桃源人格类型</span>
+              <button type="button" class="copy-btn" data-code="看看你的桃源人格类型">复制</button>
+            </div>
+            <div class="rewards">11月的旧码，可能已过期 · 玎珰 ×10 · 荠菜/香菇/苦瓜/木耳/香椿各 ×3</div>
+          </div>
+          <div class="rewards">抖音上流传的「很多口令」多半是上面这类旧码，或先到先得的一次性字母码，领过、过期就兑不了；最新的一句仍是九色鹿。</div>
+        </div>
+
+        <div class="block">
+          <div class="label">正在进行 · 活动倒计时</div>
+          <div class="act-row">
+            <div>
+              <span class="a-name">「千壁遗梦」主题活动</span>
+              <span class="a-date">敦煌主题主活动，配套创物池与山遇「春度玉门关」</span>
+            </div>
+            <span class="countdown">进行中</span>
+          </div>
+          <div class="act-row">
+            <div>
+              <span class="a-name">织线成画</span>
+              <span class="a-date">12月10日 10:00 – 12月31日 02:00 · 耗体力打关卡</span>
+            </div>
+            <span class="countdown" data-end="2026-12-31">进行中</span>
+          </div>
+          <div class="act-row">
+            <div>
+              <span class="a-name">种田萝兑换商店</span>
+              <span class="a-date">活动已结束 · 商店12月12日 23:59 关闭，嘉禾今天清完</span>
+            </div>
+            <span class="countdown" data-end="2026-12-12">进行中</span>
+          </div>
+          <div class="act-row">
+            <div>
+              <span class="a-name">建筑池返场 · 此梦徽安</span>
+              <span class="a-date">12月3日 – 12月16日</span>
+            </div>
+            <span class="countdown" data-end="2026-12-16">进行中</span>
+          </div>
+          <div class="act-row">
+            <div>
+              <span class="a-name">建筑池返场 · 百家同檐</span>
+              <span class="a-date">12月17日 – 12月29日 · 玥琅先留着</span>
+            </div>
+            <span class="countdown" data-start="2026-12-17" data-end="2026-12-29">未开始</span>
+          </div>
+          <div class="rewards">山遇商店新皮肤已上线：全买约一万萝卜币（还不含卷轴），看看就好，量力而行。</div>
+        </div>
+
+        <div class="block">
+          <div class="label">查食谱 · 49 道（1–8 级）</div>
+          <input type="search" id="recipeSearch" class="search-input" placeholder="搜菜名或食材，如：鸡蛋、豆腐、鱼…" aria-label="搜索食谱" />
+          <div class="hint">点菜卡上的食材，也能筛出所有用它的菜。</div>
+        </div>
+
+      </div>
+
+      <!-- ===== level 16 first-day checklist ===== -->
+      <section id="level16">
+        <div class="urgent">
+          <h2>🎉 16 级首日清单</h2>
+          <p class="u-sub">16 级到了，祈愿灯和竹林都解锁了。点一条可以打勾，勾选只是方便你自己对照，不保存。</p>
+          <ul class="todo" id="level16List">
+            <li><b>嘉禾今天清完：</b>种田萝活动已结束，兑换商店今晚（12月12日）23:59 关闭。还剩嘉禾就优先换乙等建筑、每种先 1 个，剩余换高级种子，别留过夜（以游戏内倒计时为准）。</li>
+            <li><b>修许愿台，放祈愿灯：</b>清掉许愿台周围的树再修复它，祈愿灯（孔明灯）就能用了；之后每天放一次祈愿，有奖励，睡前顺手放了。</li>
+            <li><b>竹林已开：</b>16 级解锁的新采集区，缺竹子材料去砍，顺路把能采的都采了。</li>
+            <li><b>日常经验吃满：</b>主线优先、飞鸟驿站订单 20 单（优先接种植类）、请村民吃饭 3 次、蒲公英小队派出去、树洞领五色土（长老的馈赠）。</li>
+            <li><b>晚餐每餐 3 道菜给满：</b>给得多，还多给月亮币和彩玉，凌晨 4 点重置；帮好友装蒲公英求助拿小黄花，铜钱经验比直接卖多。</li>
+            <li><b>菜别直卖，每道囤 5–10 份：</b>蛋黄酥（面粉 ×1 + 糖 ×1 + 鸡蛋 ×2）、鸡肉豆腐、麻婆豆腐多备，订单、晚餐、旅行都要用。</li>
+            <li><b>为 17 级悬山桥攒铜钱和材料：</b>修好悬山桥开旅行画册，给萝卜带菜去不同地区——鸡肉豆腐→华东、麻婆豆腐→西南、蛋黄酥→华南，先按这个囤菜。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== zhixian chenghua event ===== -->
+      <section id="zhixian">
+        <div class="urgent">
+          <h2>🧵 织线成画（12月10日 – 12月31日 02:00）</h2>
+          <p class="u-sub">把彩色丝线整理到线轴上、编织出图样的新活动，耗体力挑战关卡。时间还长，每天顺手打几关，别拖到月底赶工。</p>
+          <ul class="todo" id="zhixianList">
+            <li><b>奖励值得拿：</b>李园心同款幻形、限定头像、精美建筑、趣味萝卜装扮，都在关卡奖励里。</li>
+            <li><b>体力先保日常：</b>订单、种地、做菜的体力留够，剩下的再打织线成画关卡。</li>
+            <li><b>山遇新皮肤量力而行：</b>全买约一万萝卜币，还不包括卷轴，看看就好别上头。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== recipes ===== -->
+      <section id="recipes">
+        <h2 class="sec">食谱大全</h2>
+        <p class="sec-sub">先在食肆「研究食谱」解锁，再用食材烹饪。</p>
+
+        <div class="highlight">
+          <h3>蛋黄酥 <span class="tag-hot">朱敬儒最爱</span></h3>
+          <p>1 级 · 甘口点心。研究不耗材料，做出来请朱敬儒吃饭，好感涨得快，玥琅也给得多。</p>
+          <div class="formula">面粉 ×1 ＋ 糖 ×1 ＋ 鸡蛋 ×2</div>
+          <ul>
+            <li>面粉：石磨加工小麦</li>
+            <li>糖：糖坊加工甘蔗</li>
+            <li>鸡蛋：鸡舍产出</li>
+          </ul>
+        </div>
+
+        <div class="level-filters" id="levelFilters" role="group" aria-label="按等级筛选">
+          <button type="button" class="active" data-level="0">全部</button>
+          <button type="button" data-level="1">1 级</button>
+          <button type="button" data-level="2">2 级</button>
+          <button type="button" data-level="3">3 级</button>
+          <button type="button" data-level="4">4 级</button>
+          <button type="button" data-level="5">5 级</button>
+          <button type="button" data-level="6">6 级</button>
+          <button type="button" data-level="7">7 级</button>
+          <button type="button" data-level="8">8 级</button>
+        </div>
+        <div class="recipe-count" id="recipeCount"></div>
+        <div class="recipe-grid" id="recipeGrid"></div>
+        <div id="recipeEmpty" class="empty-box" hidden>没找到符合的菜，换个关键词试试。<br /><button type="button" class="clear-filter" id="clearFilter">清除筛选</button></div>
+        <p class="note">食材只列种类、不标数量，具体数量以游戏内研究食谱界面为准（蛋黄酥见上方）。</p>
+      </section>
+
+      <!-- ===== villagers ===== -->
+      <section id="villagers">
+        <h2 class="sec">村民喜好全表</h2>
+        <p class="sec-sub">22 位村民，每人 5 样喜好物。送喜好物涨好感最快；请吃饭时上他爱吃的菜，给的玥琅更多。</p>
+        <input type="search" id="villagerSearch" class="search-input" placeholder="搜村民名或物品名，如：朱敬儒、羊肉泡馍、兰寿鱼…" aria-label="搜索村民喜好" />
+        <div class="villager-grid" id="villagerGrid"></div>
+        <div id="villagerEmpty" class="empty-box" hidden style="margin-top:10px;">没找到，换个名字或物品试试。</div>
+        <p class="note">补充：朱敬儒除了表里的五样，还爱吃蛋黄酥（见食谱区）；周瑜要的不是菜，是琴谱——用玥琅换《凤求凰》给他。</p>
+      </section>
+
+      <!-- ===== fishing ===== -->
+      <section id="fishing">
+        <h2 class="sec">钓鱼点 · 鱼类分布</h2>
+        <p class="sec-sub">7 个钓鱼点。这里的等级是<b>钓鱼玩法等级</b>；甲级鱼送村民、收藏价值都高。搜鱼名可以反查去哪个点钓。</p>
+        <input type="search" id="fishSearch" class="search-input" placeholder="搜鱼名或地点，如：奇鱼、仙女湖、月鲤…" aria-label="搜索钓鱼点" />
+        <div class="table-scroll">
+          <table class="fish" id="fishTable">
+            <thead>
+              <tr><th style="width:22%;">钓鱼点</th><th style="width:39%;">甲级鱼</th><th>乙级鱼</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="spot">家里小河边<span>钓鱼 1 级</span></td>
+                <td>锦鱼、半月斗鱼、兔鱼、彩圆儿</td>
+                <td>小鰾花、红文金鱼、黑龙睛、绿孔雀鱼、红白琉金鱼</td>
+              </tr>
+              <tr>
+                <td class="spot">家里瀑布下<span>钓鱼 2 级</span></td>
+                <td>六鳃鱼、半月斗鱼、龙须鱼、彩圆儿</td>
+                <td>鹦鹉鱼、金燕鱼、红白琉金鱼、小鰾花、绿孔雀鱼</td>
+              </tr>
+              <tr>
+                <td class="spot">南边渡口<span>《南有乔木》 · 钓鱼 3 级</span></td>
+                <td>虎虎鱼、半月斗鱼、彩圆儿、花瓣鱼、胭脂鱼</td>
+                <td>宽鳍鱼、红白琉金鱼、绿孔雀鱼、短鲷、墨燕鱼、小鰾花</td>
+              </tr>
+              <tr>
+                <td class="spot">寺庙旁溪流<span>《愿》 · 钓鱼 4 级</span></td>
+                <td>枯叶鱼、奇鱼、孔雀鱼、彩圆儿、半月斗鱼</td>
+                <td>华鲤、吸鳅、红白高头、小鰾花、绿孔雀鱼、红白琉金鱼</td>
+              </tr>
+              <tr>
+                <td class="spot">鲁班家水车旁<span>《愿》 · 钓鱼 5 级</span></td>
+                <td>大耳鱼、彩圆儿、叉尾斗鱼、半月斗鱼</td>
+                <td>稻田鱼、兰寿鱼、小鰾花、绿孔雀鱼、红白琉金鱼</td>
+              </tr>
+              <tr>
+                <td class="spot">花明村柳树旁<span>《结梦》 · 钓鱼 6 级</span></td>
+                <td>月鲤、长者鱼、猫猫鱼、彩圆儿、半月斗鱼</td>
+                <td>唐鱼、金龙鱼、小鰾花、绿孔雀鱼、五花草金鱼、红白琉金鱼</td>
+              </tr>
+              <tr>
+                <td class="spot">家里仙女湖畔<span>钓鱼 7 级</span></td>
+                <td>珍珠鱼、半月斗鱼、彩圆儿、仙女鱼、萝卜鱼</td>
+                <td>小鰾花、红白琉金鱼、朱砂水泡、红帽金鱼、绿孔雀鱼、蝴蝶鲤</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="fishEmpty" class="empty-box" hidden style="margin-top:10px;">没找到这种鱼，换个名字试试。</div>
+      </section>
+
+      <!-- ===== money ===== -->
+      <section id="money">
+        <h2 class="sec">赚钱攻略</h2>
+        <p class="sec-sub">铜钱、玥琅、玎当各有各的攒法，别混着花。</p>
+        <div class="tip-grid">
+          <div class="tip-card">
+            <b class="t">铜钱：缺钱就种小麦</b>
+            <p>小麦长得最快、随种随卖，2 级农田每小时约 2160 铜钱（无加成估算）。1 级菜谱里<b>清汤白菜</b>收益最高，做菜卖也比卖原料强。</p>
+          </div>
+          <div class="tip-card">
+            <b class="t">订单：别直接卖仓库</b>
+            <p>订单收益约为直接卖仓库的 <b>3.5 倍</b>，帮好友装蒲公英约 2 倍——东西优先交订单。村长订单收益高于普通订单，升级订单台刷高收益单；平时囤小麦、大豆，加工成面粉、豆制品备着，高收益单刷出来能马上交。</p>
+          </div>
+          <div class="tip-card">
+            <b class="t">玥琅：三个来源</b>
+            <p>① 每天请 3 位村民吃饭，上喜好菜给得多；② 萝卜人的愿望；③ 村长订单。活动和节气活动别错过，一次能攒上千玥琅。玥琅能换鱼饵、花种、琴谱、卷轴，是硬通货。</p>
+          </div>
+          <div class="tip-card">
+            <b class="t">玎当：先开工坊格子</b>
+            <p>用途：加速、买道具、开工坊格子——优先开格子，直接提升生产效率。来源：陶陶捉迷藏、免费礼包、村民喜好物、主线目标、画礼、厨师等级、萝萝山志、琴房、花圃。</p>
+          </div>
+          <div class="tip-card">
+            <b class="t">铜钱花法：先基建，后享受</b>
+            <p>优先开农田和基础工坊（石磨、豆坊），把生产链跑起来。装饰建筑前期别碰，娱乐建筑更是钱窟窿，等经济宽裕了再建。</p>
+          </div>
+          <div class="tip-card">
+            <b class="t">国服新号提醒</b>
+            <p>Play 版进度带不过来，国服走 QQ / 微信账号，从零开新号。账号数据已跨系统互通（安卓 / iOS / PC 同号，只有萝卜币在苹果端独立）；PC 版今年 3 月已上线，大屏造景更舒服。下载：TapTap 或应用宝搜「桃源深处有人家」，安卓包约 980MB。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== unlocks ===== -->
+      <section id="unlocks">
+        <h2 class="sec">等级解锁全表</h2>
+        <p class="sec-sub">你现在 16 级，祈愿灯和竹林已解锁；下一个目标是 17 级修复悬山桥，再往后 19 级观星。主线支线尽量刷完，解锁区域玩法，也给玥琅。</p>
+        <div class="unlock-list">
+          <div class="unlock-row"><span class="lv-badge">1 级</span><div class="u-main"><b>种地</b> <span>开局就有，先把生产链跑起来</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">3 级</span><div class="u-main"><b>烹饪</b> <span>建好谷仓、豆坊、石磨后触发</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">4 级</span><div class="u-main"><b>菜谱研究 ＋ 请村民吃饭</b> <span>玥琅主来源从这开始</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">7 级</span><div class="u-main"><b>蒲公英小队</b> <span>派出去跑腿，帮好友装蒲公英也赚钱</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">8 级</span><div class="u-main"><b>萝卜人许愿</b> <span>完成愿望给玥琅</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">11 级</span><div class="u-main"><b>树洞剧情</b> <span>长老的馈赠领五色土，别忘领</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">12 级</span><div class="u-main"><b>伐木林</b> <span>采集区开放</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">13 级</span><div class="u-main"><b>好友玩法</b> <span>能去好友家领甲级建筑彩蛋</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">14 级</span><div class="u-main"><b>下山村 ＋ 喵客小筑</b> <span>下山接村民任务、猫咪玩法开启</span></div></div>
+          <div class="unlock-row soon"><span class="lv-badge">16 级</span><div class="u-main"><b>祈愿灯（孔明灯）</b> <span>清掉许愿台周围的树、修复许愿台，之后每天放一次祈愿拿奖励</span></div><span class="tag-soon">你现在在这里</span></div>
+          <div class="unlock-row soon"><span class="lv-badge">16 级</span><div class="u-main"><b>竹林</b> <span>新采集区开放，缺竹子材料去砍</span></div><span class="tag-soon">已解锁</span></div>
+          <div class="unlock-row soon"><span class="lv-badge">17 级</span><div class="u-main"><b>修复悬山桥</b> <span>旅行画册玩法，给萝卜带菜去不同地区</span></div><span class="tag-soon">下一个目标</span></div>
+          <div class="unlock-row"><span class="lv-badge">19 级</span><div class="u-main"><b>观星</b> <span>修观星台，每天可观星 3 次</span></div><span class="tag-soon">在望</span></div>
+          <div class="unlock-row"><span class="lv-badge">20 级</span><div class="u-main"><b>桃源乡</b> <span>社交与乡里玩法开启</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">21 级</span><div class="u-main"><b>修复古画</b> <span>愈画斋</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">24 级</span><div class="u-main"><b>弹琴</b> <span>先清琴房附近的树木</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">26 级</span><div class="u-main"><b>花园 / 种花</b> <span>需舒适度 3780、铜钱 10000</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">30 级</span><div class="u-main"><b>仙女湖</b> <span>需舒适度 6600、铜钱 10000</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">31 级</span><div class="u-main"><b>倦鸟汀</b> <span>需舒适度 6700、铜钱 10000</span></div></div>
+          <div class="unlock-row"><span class="lv-badge">34 级</span><div class="u-main"><b>天池录</b> <span>新玩法解锁，前期目标到此告一段落</span></div></div>
+        </div>
+
+        <div class="two-col" style="margin-top:12px;">
+          <div class="panel">
+            <h3>舒适度要点</h3>
+            <p>舒适度进度条满了给<b>铜钱、念、回溯原石</b>。涨舒适度的办法：解锁农田、买娱乐建筑；<b>娱乐建筑每升一级 +5 舒适度</b>。</p>
+            <p>舒适度是花园（3780）、仙女湖（6600）、倦鸟汀（6700）这些玩法的门槛——前期建筑优先堆舒适度，别只顾着摆好看。</p>
+          </div>
+          <div class="panel">
+            <h3>仙女湖要点（30 级）</h3>
+            <p>鲁公神鱼装船规则，记住四条：</p>
+            <ul class="plain">
+              <li><b>装满立刻发船</b>；装不满就卡在固定奖励值，别多装。</li>
+              <li><b>0 点发船，次日 10 点回归。</b></li>
+              <li>装货顺序：<b>先装奇货，再水产，最后地产作物填缝</b>。</li>
+              <li>发船后能<b>预看下期奇货</b>，提前备货。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== daily ===== -->
+      <section id="daily">
+        <h2 class="sec">每日 / 每周清单</h2>
+        <p class="sec-sub">玥琅就是这么一天天攒下来的——不靠氪，靠不断签。</p>
+        <div class="panel">
+          <h3>每日必做</h3>
+          <ul class="check">
+            <li>请 3 位村民吃饭<span>玥琅主要来源，上喜好菜给得多</span></li>
+            <li>看萝卜人的愿望<span>顺手完成，给玥琅</span></li>
+            <li>飞鸟驿站订单交满<span>经验和铜钱一起拿，村长高收益单优先</span></li>
+            <li>蒲公英小队派出去<span>跑腿收益，别让它闲着</span></li>
+            <li>每日分享<span>点一下就有的日常收益</span></li>
+            <li>树洞领五色土<span>长老的馈赠，等级越高给得越多</span></li>
+            <li>陶陶捉迷藏<span>给玎当</span></li>
+            <li>放祈愿灯<span>已解锁，每天一次，睡前顺手放了</span></li>
+            <li>观星 3 次<span>19 级后，每天三次别浪费</span></li>
+          </ul>
+        </div>
+        <div class="two-col" style="margin-top:8px;">
+          <div class="panel">
+            <h3>活动期加做</h3>
+            <ul class="plain">
+              <li>主题活动任务：玥琅给得大方，能做多少做多少</li>
+              <li>织线成画：到 12 月 31 日 02:00，每天耗体力打几关</li>
+              <li>种田萝兑换商店 12 月 12 日 23:59 关闭，嘉禾清完</li>
+              <li>装饰赛投票：顺手投，积少成多</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>创物池：别见池就抽</h3>
+            <p>现在是「1 个新限定 + 2 个旧限定加速返场」的模式，见池就抽必亏。限定建筑有性价比梯度榜，抽之前先查；长期玩的话，每个限定至少抽一个开图鉴。</p>
+            <div class="row-line">
+              <div class="r-main"><b>建筑池返场 · 百家同檐</b><span>下一档返场，提前留玥琅 · 12月17日 – 12月29日</span></div>
+              <div class="r-side"><span class="countdown" data-start="2026-12-17" data-end="2026-12-29">未开始</span></div>
+            </div>
+            <p>「巧匠来换」活动时：丙级建筑换一个集图鉴；乙级建筑 +30 舒适度值得换（15 个丙建换 1 个乙建）。免费彩蛋：去好友家能领甲级建筑彩蛋——花染灯影、弈楸棋亭、红枫暖泉都有。</p>
+          </div>
+        </div>
+        <p class="note">回坑要点：国服是新号，Play 版进度带不过来；当前版本「鹿王九色 · 浮世同痕」敦煌主题（11 月 26 日上线），正赶上主题活动期，活动资源别浪费。</p>
+      </section>
+
+      <footer>
+        <p>更细的图鉴类攻略——布局图、建筑梯度榜——在
+          <a href="https://www.taptap.cn/app/202416/strategy/entity-collection/416320" target="_blank" rel="noopener">TapTap 桃源攻略合集</a>
+          里，玩到哪查哪。</p>
+        <p>攻略内容整理于 2026 年 12 月 12 日，对应国服「鹿王九色 · 浮世同痕」版本；活动日期以游戏内公告为准。</p>
+        <p>数据来源：食谱配方整理自 17173《菜谱配方大全：最新 1-8 级食谱完整汇总》（2025-11-17）；村民喜好整理自村民喜好大全；钓鱼点鱼类分布整理自 17173 钓鱼点鱼类分布；赚钱与仙女湖要点整理自 TapTap 脱贫计划 / 仙女湖攻略合集；活动时间整理自 TapTap 官方活动日历与客服帖（织线成画、口令码、种田萝兑换商店关闭时间），农商小铺兑换内容整理自 qwdzw.cn。食材数量以游戏内为准。</p>
+      </footer>
+
+    </div>
+
+    <script>
+      // Copy buttons for the gift codes (one per code).
+      (function () {
+        document.querySelectorAll('.copy-btn[data-code]').forEach(function (btn) {
+          var code = btn.getAttribute('data-code');
+          btn.addEventListener('click', function () {
+            function done() {
+              btn.textContent = '已复制 ✓';
+              btn.classList.add('done');
+              setTimeout(function () {
+                btn.textContent = '复制';
+                btn.classList.remove('done');
+              }, 2000);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(code).then(done, function () { fallback(); });
+            } else { fallback(); }
+            function fallback() {
+              var ta = document.createElement('textarea');
+              ta.value = code;
+              ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '长按复制'; }
+              document.body.removeChild(ta);
+            }
+          });
+        });
+      })();
+
+      // Countdown labels for dated events (dates are baked-in event data;
+      // the label is computed against the day the page is opened).
+      (function () {
+        function dayStart(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+        var today = dayStart(new Date());
+        document.querySelectorAll('.countdown[data-end]').forEach(function (el) {
+          var end = dayStart(new Date(el.getAttribute('data-end') + 'T00:00:00'));
+          var start = el.getAttribute('data-start')
+            ? dayStart(new Date(el.getAttribute('data-start') + 'T00:00:00')) : null;
+          var days = Math.round((end - today) / 86400000);
+          if (start && today < start) {
+            var wait = Math.round((start - today) / 86400000);
+            el.textContent = wait + ' 天后开始';
+            el.classList.add('dim');
+          } else if (days < 0) {
+            el.textContent = '已结束';
+            el.classList.add('dim');
+          } else if (days === 0) {
+            el.textContent = '今天最后一天';
+          } else {
+            el.textContent = '还剩 ' + days + ' 天';
+          }
+        });
+      })();
+
+      // Recipe library: search + level filter + ingredient-tag filter.
+      (function () {
+        var RECIPES = [
+          { name: '蛋炒饭', level: 1, ings: ['水稻', '鸡蛋'] },
+          { name: '清汤白菜', level: 1, ings: ['白菜'] },
+          { name: '麻花', level: 1, ings: ['面粉', '糖'] },
+          { name: '蛋黄酥', level: 1, ings: ['面粉', '糖', '鸡蛋'] },
+          { name: '鸡蛋面', level: 1, ings: ['面粉', '鸡蛋'] },
+          { name: '麻婆豆腐', level: 1, ings: ['豆腐', '辣椒'] },
+          { name: '酸菜豆腐', level: 1, ings: ['豆腐', '酸菜'] },
+          { name: '酸菜汆白肉', level: 2, ings: ['猪肉', '酸菜'] },
+          { name: '虎皮肉', level: 2, ings: ['猪肉', '糖'] },
+          { name: '酸菜鱼', level: 2, ings: ['辣椒', '黑鱼', '酸菜'] },
+          { name: '辣子鸡丁', level: 2, ings: ['辣椒', '鸡肉'] },
+          { name: '鸡肉豆腐', level: 2, ings: ['鸡肉', '豆腐'] },
+          { name: '鲫鱼豆腐汤', level: 2, ings: ['豆腐', '鲫鱼'] },
+          { name: '酸辣土豆丝', level: 3, ings: ['土豆', '辣椒'] },
+          { name: '剁椒鱼头', level: 3, ings: ['胖头鱼', '辣椒'] },
+          { name: '苦瓜炒蛋', level: 3, ings: ['苦瓜', '鸡蛋'] },
+          { name: '苦瓜猪肉汤', level: 3, ings: ['苦瓜', '猪肉'] },
+          { name: '肉沫烧饼', level: 3, ings: ['面粉', '猪肉'] },
+          { name: '荠菜肉包', level: 3, ings: ['面粉', '猪肉', '荠菜'] },
+          { name: '黄焖鸡', level: 4, ings: ['辣椒', '鸡肉'] },
+          { name: '红烧鸭', level: 4, ings: ['辣椒', '鸭肉'] },
+          { name: '松鼠鳜鱼', level: 4, ings: ['鳜鱼', '糖'] },
+          { name: '香椿拌豆腐', level: 4, ings: ['香椿', '豆腐'] },
+          { name: '荠菜馄饨', level: 4, ings: ['荠菜', '面粉', '猪肉'] },
+          { name: '苦瓜拌面', level: 4, ings: ['苦瓜', '面粉'] },
+          { name: '糖醋里脊', level: 5, ings: ['猪肉', '糖'] },
+          { name: '酸菜羊肉', level: 5, ings: ['羊肉', '酸菜'] },
+          { name: '木须肉', level: 5, ings: ['猪肉', '鸡蛋', '木耳'] },
+          { name: '鱼香肉丝', level: 5, ings: ['猪肉', '辣椒', '木耳'] },
+          { name: '银鱼南瓜羹', level: 5, ings: ['银鱼', '南瓜'] },
+          { name: '香辣羊肉面', level: 5, ings: ['羊肉', '辣椒', '面粉'] },
+          { name: '粉丝蒸白菜', level: 6, ings: ['白菜', '粉丝'] },
+          { name: '蚂蚁上树', level: 6, ings: ['辣椒', '粉丝', '猪肉', '糖'] },
+          { name: '赛螃蟹', level: 6, ings: ['青鱼', '鸡蛋'] },
+          { name: '狮子头', level: 6, ings: ['面粉', '鸡蛋', '猪肉', '糖'] },
+          { name: '羊肉泡馍', level: 6, ings: ['面粉', '辣椒', '粉丝', '羊肉'] },
+          { name: '南瓜馒头', level: 6, ings: ['面粉', '南瓜', '糖'] },
+          { name: '马齿苋炖豆腐', level: 7, ings: ['马齿苋', '豆腐'] },
+          { name: '鱼腥草鸭汤', level: 7, ings: ['鱼腥草', '鸭肉'] },
+          { name: '山药羊肉煲', level: 7, ings: ['山药', '羊肉'] },
+          { name: '石斛炖肉', level: 7, ings: ['石斛', '猪肉'] },
+          { name: '凉拌蕨根粉', level: 7, ings: ['蕨根', '辣椒'] },
+          { name: '马兰头香干', level: 7, ings: ['马兰头', '豆腐干'] },
+          { name: '清炒羊肚菌', level: 8, ings: ['羊肚菌', '白菜'] },
+          { name: '龙井虾仁', level: 8, ings: ['茶叶', '青虾'] },
+          { name: '油鸡枞', level: 8, ings: ['鸡菌', '辣椒'] },
+          { name: '蕈油面', level: 8, ings: ['香蕈', '面粉'] },
+          { name: '小鸡炖蘑菇', level: 8, ings: ['土菌', '鸡肉'] },
+          { name: '桂圆枸杞膏', level: 8, ings: ['龙眼', '枸杞'] }
+        ];
+        var grid = document.getElementById('recipeGrid');
+        var countEl = document.getElementById('recipeCount');
+        var emptyEl = document.getElementById('recipeEmpty');
+        var searchEl = document.getElementById('recipeSearch');
+        var filtersEl = document.getElementById('levelFilters');
+        var activeLevel = 0;
+
+        function matches(r, q) {
+          if (!q) return true;
+          if (r.name.indexOf(q) !== -1) return true;
+          for (var i = 0; i < r.ings.length; i++) {
+            if (r.ings[i].indexOf(q) !== -1) return true;
+          }
+          return false;
+        }
+
+        function render() {
+          var q = searchEl.value.trim();
+          var list = RECIPES.filter(function (r) {
+            return (activeLevel === 0 || r.level === activeLevel) && matches(r, q);
+          });
+          grid.innerHTML = '';
+          list.forEach(function (r) {
+            var card = document.createElement('div');
+            card.className = 'recipe-card';
+            var head = document.createElement('div');
+            head.className = 'r-head';
+            var nm = document.createElement('span');
+            nm.className = 'r-name';
+            nm.textContent = r.name;
+            var lv = document.createElement('span');
+            lv.className = 'r-lv';
+            lv.textContent = r.level + ' 级';
+            head.appendChild(nm);
+            head.appendChild(lv);
+            var ings = document.createElement('div');
+            ings.className = 'r-ings';
+            r.ings.forEach(function (ing, i) {
+              if (i > 0) ings.appendChild(document.createTextNode(' · '));
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'ing-tag';
+              b.textContent = ing;
+              b.setAttribute('data-ing', ing);
+              ings.appendChild(b);
+            });
+            card.appendChild(head);
+            card.appendChild(ings);
+            grid.appendChild(card);
+          });
+          countEl.textContent = '共 ' + list.length + ' 道' +
+            (activeLevel ? ' · ' + activeLevel + ' 级' : '') +
+            (q ? ' · 含「' + q + '」' : '');
+          emptyEl.hidden = list.length !== 0;
+          grid.hidden = list.length === 0;
+        }
+
+        searchEl.addEventListener('input', render);
+        filtersEl.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-level]');
+          if (!btn) return;
+          activeLevel = parseInt(btn.getAttribute('data-level'), 10);
+          filtersEl.querySelectorAll('button').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          render();
+        });
+        grid.addEventListener('click', function (e) {
+          var tag = e.target.closest('.ing-tag');
+          if (!tag) return;
+          searchEl.value = tag.getAttribute('data-ing');
+          render();
+          searchEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
+        document.getElementById('clearFilter').addEventListener('click', function () {
+          searchEl.value = '';
+          activeLevel = 0;
+          filtersEl.querySelectorAll('button').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-level') === '0');
+          });
+          render();
+        });
+        render();
+      })();
+
+      // Villager preferences: render + search.
+      (function () {
+        var VILLAGERS = [
+          { name: '朱敬儒', likes: ['苦瓜猪肉汤', '兰寿鱼', '木须肉', '金龙鱼', '彩圆儿'] },
+          { name: '货郎', likes: ['肉沫烧饼', '宽鳍鱼', '羊肉泡馍', '小鳔鱼', '半月斗鱼'] },
+          { name: '春香', likes: ['绣球·粉', '花菱草·紫', '糖醋里脊', '仙女鱼', '兔鱼'] },
+          { name: '郎见秋', likes: ['绣球·紫', '辣子鸡丁', '红烧鸭', '红文金鱼', '胭脂鱼'] },
+          { name: '郎永安', likes: ['鸢尾·绿白', '虎皮肉', '红文金鱼', '红白琉金鱼', '虎虎鱼'] },
+          { name: '许大爷', likes: ['百合·粉', '鸡肉豆腐', '稻田鱼', '五花草金鱼', '彩圆儿'] },
+          { name: '公孙不胜', likes: ['小鳔鱼', '酸菜羊肉', '羊肉泡馍', '吸鳅', '长者鱼'] },
+          { name: '马大卫', likes: ['虎虎鱼', '酸菜汆白肉', '狮子头', '木须肉', '大耳鱼'] },
+          { name: '关六菲', likes: ['红帽金鱼', '金龙鱼', '唐鱼', '六鳃鱼', '龙须鱼'] },
+          { name: '金燕歌', likes: ['百合·橘黄', '一串·黄', '木须肉', '金燕鱼', '珍珠鱼'] },
+          { name: '虎子', likes: ['鹦鹉鱼', '酸菜汆白肉', '蚂蚁上树', '短鲷', '叉尾斗鱼'] },
+          { name: '阿飞', likes: ['绣球·蓝', '香辣羊肉面', '稻田鱼', '鹦鹉鱼', '奇鱼'] },
+          { name: '小海棠', likes: ['花菱草·浅粉', '糖醋里脊', '兔鱼', '萝卜鱼', '蝴蝶鲤'] },
+          { name: '王婆', likes: ['鸢尾·橘黄', '鱼香肉丝', '狮子头', '红白高头', '孔雀鱼'] },
+          { name: '张得本', likes: ['荠菜肉包', '珍珠鱼', '一串·黄', '兰寿鱼', '龙须鱼'] },
+          { name: '谢小伍', likes: ['百合·橘黄', '鸡肉豆腐', '黑龙晴', '绿孔雀鱼', '月鲤'] },
+          { name: '玉瑾', likes: ['荠菜馄饨', '蚂蚁上树', '花菱草·浅粉', '孔雀鱼', '黑龙晴'] },
+          { name: '齐羽', likes: ['绣球·蓝', '苦瓜猪肉汤', '锦鱼', '墨燕鱼', '半月斗鱼'] },
+          { name: '小渔', likes: ['花菱草·蓝', '黄焖鸡', '猫猫鱼', '朱砂水泡', '华鲤'] },
+          { name: '花满山', likes: ['鸢尾·粉白', '花菱草·紫', '百合·蓝', '荠菜馄饨', '花瓣鱼'] },
+          { name: '小白', likes: ['鸢尾·绿白', '百合·蓝', '花菱草·蓝', '花瓣鱼', '叉尾斗鱼'] },
+          { name: '青淞', likes: ['鸢尾·粉白', '奇鱼', '枯叶鱼', '月鲤', '百合·粉'] }
+        ];
+        var grid = document.getElementById('villagerGrid');
+        var emptyEl = document.getElementById('villagerEmpty');
+        var searchEl = document.getElementById('villagerSearch');
+
+        function render() {
+          var q = searchEl.value.trim();
+          var list = VILLAGERS.filter(function (v) {
+            if (!q) return true;
+            if (v.name.indexOf(q) !== -1) return true;
+            for (var i = 0; i < v.likes.length; i++) {
+              if (v.likes[i].indexOf(q) !== -1) return true;
+            }
+            return false;
+          });
+          grid.innerHTML = '';
+          list.forEach(function (v) {
+            var card = document.createElement('div');
+            card.className = 'villager-card';
+            var nm = document.createElement('div');
+            nm.className = 'v-name';
+            nm.textContent = v.name;
+            var lk = document.createElement('div');
+            lk.className = 'v-likes';
+            lk.textContent = v.likes.join(' · ');
+            card.appendChild(nm);
+            card.appendChild(lk);
+            grid.appendChild(card);
+          });
+          emptyEl.hidden = list.length !== 0;
+          grid.hidden = list.length === 0;
+        }
+        searchEl.addEventListener('input', render);
+        render();
+      })();
+
+      // Toggleable checklists (level-16 first day + zhixian event):
+      // click an item to toggle a visual check (not saved).
+      (function () {
+        ['level16List', 'zhixianList'].forEach(function (id) {
+          var list = document.getElementById(id);
+          if (!list) return;
+          list.addEventListener('click', function (e) {
+            var li = e.target.closest('li');
+            if (li) li.classList.toggle('done');
+          });
+        });
+      })();
+
+      // Fishing spots: filter table rows by fish name or spot name.
+      (function () {
+        var searchEl = document.getElementById('fishSearch');
+        var emptyEl = document.getElementById('fishEmpty');
+        var rows = document.querySelectorAll('#fishTable tbody tr');
+        searchEl.addEventListener('input', function () {
+          var q = searchEl.value.trim();
+          var visible = 0;
+          rows.forEach(function (row) {
+            var hit = !q || row.textContent.indexOf(q) !== -1;
+            row.style.display = hit ? '' : 'none';
+            if (hit) visible++;
+          });
+          emptyEl.hidden = visible !== 0;
+        });
+      })();
+    </script>
+  </body>
+</html>
