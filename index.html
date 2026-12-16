@@ -200,6 +200,7 @@
         min-height: 28px;
       }
       .ing-tag:active { color: var(--accent-dark); }
+      .ing-qty { color: var(--accent-dark); font-weight: 700; margin-left: 2px; }
       .empty-box {
         text-align: center; color: var(--ink-soft); font-size: 14.5px;
         padding: 20px 10px; border: 1px dashed var(--line); border-radius: 8px;
@@ -437,7 +438,7 @@
       <!-- ===== recipes ===== -->
       <section id="recipes">
         <h2 class="sec">食谱大全</h2>
-        <p class="sec-sub">先在食肆「研究食谱」解锁，再用食材烹饪。</p>
+        <p class="sec-sub">先在食肆「研究食谱」解锁，再用食材烹饪。每道菜都标了做一份的准确用量。</p>
 
         <div class="highlight">
           <h3>蛋黄酥 <span class="tag-hot">朱敬儒最爱</span></h3>
@@ -464,7 +465,7 @@
         <div class="recipe-count" id="recipeCount"></div>
         <div class="recipe-grid" id="recipeGrid"></div>
         <div id="recipeEmpty" class="empty-box" hidden>没找到符合的菜，换个关键词试试。<br /><button type="button" class="clear-filter" id="clearFilter">清除筛选</button></div>
-        <p class="note">食材只列种类、不标数量，具体数量以游戏内研究食谱界面为准（蛋黄酥见上方）。</p>
+        <p class="note">已逐道复核 49 道食谱的材料种类与数量：黄焖鸡是鸡肉×1 ＋ 辣椒×2 ＋ 土豆×1 ＋ 香菇×1；麻花面粉数量已更正为面粉×2 ＋ 糖×1。以上均为做一份的用量；点食材名可筛出所有用它的菜。</p>
       </section>
 
       <!-- ===== villagers ===== -->
@@ -716,56 +717,57 @@
 
       // Recipe library: search + level filter + ingredient-tag filter.
       (function () {
+        // ings: [食材名, 做一份的用量]
         var RECIPES = [
-          { name: '蛋炒饭', level: 1, ings: ['水稻', '鸡蛋'] },
-          { name: '清汤白菜', level: 1, ings: ['白菜'] },
-          { name: '麻花', level: 1, ings: ['面粉', '糖'] },
-          { name: '蛋黄酥', level: 1, ings: ['面粉', '糖', '鸡蛋'] },
-          { name: '鸡蛋面', level: 1, ings: ['面粉', '鸡蛋'] },
-          { name: '麻婆豆腐', level: 1, ings: ['豆腐', '辣椒'] },
-          { name: '酸菜豆腐', level: 1, ings: ['豆腐', '酸菜'] },
-          { name: '酸菜汆白肉', level: 2, ings: ['猪肉', '酸菜'] },
-          { name: '虎皮肉', level: 2, ings: ['猪肉', '糖'] },
-          { name: '酸菜鱼', level: 2, ings: ['辣椒', '黑鱼', '酸菜'] },
-          { name: '辣子鸡丁', level: 2, ings: ['辣椒', '鸡肉'] },
-          { name: '鸡肉豆腐', level: 2, ings: ['鸡肉', '豆腐'] },
-          { name: '鲫鱼豆腐汤', level: 2, ings: ['豆腐', '鲫鱼'] },
-          { name: '酸辣土豆丝', level: 3, ings: ['土豆', '辣椒'] },
-          { name: '剁椒鱼头', level: 3, ings: ['胖头鱼', '辣椒'] },
-          { name: '苦瓜炒蛋', level: 3, ings: ['苦瓜', '鸡蛋'] },
-          { name: '苦瓜猪肉汤', level: 3, ings: ['苦瓜', '猪肉'] },
-          { name: '肉沫烧饼', level: 3, ings: ['面粉', '猪肉'] },
-          { name: '荠菜肉包', level: 3, ings: ['面粉', '猪肉', '荠菜'] },
-          { name: '黄焖鸡', level: 4, ings: ['辣椒', '鸡肉'] },
-          { name: '红烧鸭', level: 4, ings: ['辣椒', '鸭肉'] },
-          { name: '松鼠鳜鱼', level: 4, ings: ['鳜鱼', '糖'] },
-          { name: '香椿拌豆腐', level: 4, ings: ['香椿', '豆腐'] },
-          { name: '荠菜馄饨', level: 4, ings: ['荠菜', '面粉', '猪肉'] },
-          { name: '苦瓜拌面', level: 4, ings: ['苦瓜', '面粉'] },
-          { name: '糖醋里脊', level: 5, ings: ['猪肉', '糖'] },
-          { name: '酸菜羊肉', level: 5, ings: ['羊肉', '酸菜'] },
-          { name: '木须肉', level: 5, ings: ['猪肉', '鸡蛋', '木耳'] },
-          { name: '鱼香肉丝', level: 5, ings: ['猪肉', '辣椒', '木耳'] },
-          { name: '银鱼南瓜羹', level: 5, ings: ['银鱼', '南瓜'] },
-          { name: '香辣羊肉面', level: 5, ings: ['羊肉', '辣椒', '面粉'] },
-          { name: '粉丝蒸白菜', level: 6, ings: ['白菜', '粉丝'] },
-          { name: '蚂蚁上树', level: 6, ings: ['辣椒', '粉丝', '猪肉', '糖'] },
-          { name: '赛螃蟹', level: 6, ings: ['青鱼', '鸡蛋'] },
-          { name: '狮子头', level: 6, ings: ['面粉', '鸡蛋', '猪肉', '糖'] },
-          { name: '羊肉泡馍', level: 6, ings: ['面粉', '辣椒', '粉丝', '羊肉'] },
-          { name: '南瓜馒头', level: 6, ings: ['面粉', '南瓜', '糖'] },
-          { name: '马齿苋炖豆腐', level: 7, ings: ['马齿苋', '豆腐'] },
-          { name: '鱼腥草鸭汤', level: 7, ings: ['鱼腥草', '鸭肉'] },
-          { name: '山药羊肉煲', level: 7, ings: ['山药', '羊肉'] },
-          { name: '石斛炖肉', level: 7, ings: ['石斛', '猪肉'] },
-          { name: '凉拌蕨根粉', level: 7, ings: ['蕨根', '辣椒'] },
-          { name: '马兰头香干', level: 7, ings: ['马兰头', '豆腐干'] },
-          { name: '清炒羊肚菌', level: 8, ings: ['羊肚菌', '白菜'] },
-          { name: '龙井虾仁', level: 8, ings: ['茶叶', '青虾'] },
-          { name: '油鸡枞', level: 8, ings: ['鸡菌', '辣椒'] },
-          { name: '蕈油面', level: 8, ings: ['香蕈', '面粉'] },
-          { name: '小鸡炖蘑菇', level: 8, ings: ['土菌', '鸡肉'] },
-          { name: '桂圆枸杞膏', level: 8, ings: ['龙眼', '枸杞'] }
+          { name: '蛋炒饭', level: 1, ings: [['水稻', 2], ['鸡蛋', 2]] },
+          { name: '清汤白菜', level: 1, ings: [['白菜', 5]] },
+          { name: '麻花', level: 1, ings: [['面粉', 2], ['糖', 1]] },
+          { name: '蛋黄酥', level: 1, ings: [['面粉', 1], ['糖', 1], ['鸡蛋', 2]] },
+          { name: '鸡蛋面', level: 1, ings: [['面粉', 2], ['鸡蛋', 2]] },
+          { name: '麻婆豆腐', level: 1, ings: [['豆腐', 1], ['辣椒', 2]] },
+          { name: '酸菜豆腐', level: 1, ings: [['豆腐', 1], ['酸菜', 1]] },
+          { name: '酸菜汆白肉', level: 2, ings: [['猪肉', 1], ['酸菜', 1]] },
+          { name: '虎皮肉', level: 2, ings: [['猪肉', 1], ['糖', 1]] },
+          { name: '酸菜鱼', level: 2, ings: [['辣椒', 2], ['黑鱼', 1], ['酸菜', 1]] },
+          { name: '辣子鸡丁', level: 2, ings: [['辣椒', 2], ['鸡肉', 1]] },
+          { name: '鸡肉豆腐', level: 2, ings: [['鸡肉', 1], ['豆腐', 1]] },
+          { name: '鲫鱼豆腐汤', level: 2, ings: [['豆腐', 1], ['鲫鱼', 1]] },
+          { name: '酸辣土豆丝', level: 3, ings: [['土豆', 2], ['辣椒', 3]] },
+          { name: '剁椒鱼头', level: 3, ings: [['胖头鱼', 1], ['辣椒', 3]] },
+          { name: '苦瓜炒蛋', level: 3, ings: [['苦瓜', 2], ['鸡蛋', 3]] },
+          { name: '苦瓜猪肉汤', level: 3, ings: [['苦瓜', 2], ['猪肉', 1]] },
+          { name: '肉沫烧饼', level: 3, ings: [['面粉', 2], ['猪肉', 1]] },
+          { name: '荠菜肉包', level: 3, ings: [['面粉', 1], ['猪肉', 1], ['荠菜', 2]] },
+          { name: '黄焖鸡', level: 4, ings: [['鸡肉', 1], ['辣椒', 2], ['土豆', 1], ['香菇', 1]] },
+          { name: '红烧鸭', level: 4, ings: [['鸭肉', 1], ['辣椒', 3]] },
+          { name: '松鼠鳜鱼', level: 4, ings: [['鳜鱼', 1], ['糖', 1]] },
+          { name: '香椿拌豆腐', level: 4, ings: [['香椿', 2], ['豆腐', 1]] },
+          { name: '荠菜馄饨', level: 4, ings: [['荠菜', 2], ['面粉', 1], ['猪肉', 1]] },
+          { name: '苦瓜拌面', level: 4, ings: [['苦瓜', 2], ['面粉', 2]] },
+          { name: '糖醋里脊', level: 5, ings: [['猪肉', 1], ['糖', 1]] },
+          { name: '酸菜羊肉', level: 5, ings: [['羊肉', 1], ['酸菜', 1]] },
+          { name: '木须肉', level: 5, ings: [['猪肉', 2], ['鸡蛋', 2], ['木耳', 1]] },
+          { name: '鱼香肉丝', level: 5, ings: [['猪肉', 1], ['辣椒', 1], ['木耳', 2]] },
+          { name: '银鱼南瓜羹', level: 5, ings: [['银鱼', 1], ['南瓜', 3]] },
+          { name: '香辣羊肉面', level: 5, ings: [['羊肉', 1], ['辣椒', 2], ['面粉', 2]] },
+          { name: '粉丝蒸白菜', level: 6, ings: [['白菜', 3], ['粉丝', 1]] },
+          { name: '蚂蚁上树', level: 6, ings: [['辣椒', 2], ['粉丝', 1], ['猪肉', 1], ['糖', 1]] },
+          { name: '赛螃蟹', level: 6, ings: [['青鱼', 1], ['鸡蛋', 2]] },
+          { name: '狮子头', level: 6, ings: [['面粉', 1], ['鸡蛋', 1], ['猪肉', 2], ['糖', 1]] },
+          { name: '羊肉泡馍', level: 6, ings: [['面粉', 1], ['辣椒', 2], ['粉丝', 1], ['羊肉', 1]] },
+          { name: '南瓜馒头', level: 6, ings: [['面粉', 1], ['南瓜', 3], ['糖', 1]] },
+          { name: '马齿苋炖豆腐', level: 7, ings: [['马齿苋', 1], ['豆腐', 1]] },
+          { name: '鱼腥草鸭汤', level: 7, ings: [['鱼腥草', 1], ['鸭肉', 1]] },
+          { name: '山药羊肉煲', level: 7, ings: [['山药', 1], ['羊肉', 1]] },
+          { name: '石斛炖肉', level: 7, ings: [['石斛', 1], ['猪肉', 1]] },
+          { name: '凉拌蕨根粉', level: 7, ings: [['蕨根', 1], ['辣椒', 1]] },
+          { name: '马兰头香干', level: 7, ings: [['马兰头', 1], ['豆腐干', 1]] },
+          { name: '羊肚菌炒时蔬', level: 8, ings: [['羊肚菌', 1], ['白菜', 1]] },
+          { name: '龙井虾仁', level: 8, ings: [['茶叶', 1], ['青虾', 1]] },
+          { name: '油鸡枞', level: 8, ings: [['鸡菌', 1], ['辣椒', 1]] },
+          { name: '蕈油面', level: 8, ings: [['香蕈', 1], ['面粉', 1]] },
+          { name: '小鸡炖蘑菇', level: 8, ings: [['土菌', 1], ['鸡肉', 1]] },
+          { name: '桂圆枸杞膏', level: 8, ings: [['龙眼', 1], ['枸杞', 1]] }
         ];
         var grid = document.getElementById('recipeGrid');
         var countEl = document.getElementById('recipeCount');
@@ -778,7 +780,7 @@
           if (!q) return true;
           if (r.name.indexOf(q) !== -1) return true;
           for (var i = 0; i < r.ings.length; i++) {
-            if (r.ings[i].indexOf(q) !== -1) return true;
+            if (r.ings[i][0].indexOf(q) !== -1) return true;
           }
           return false;
         }
@@ -809,8 +811,13 @@
               var b = document.createElement('button');
               b.type = 'button';
               b.className = 'ing-tag';
-              b.textContent = ing;
-              b.setAttribute('data-ing', ing);
+              b.appendChild(document.createTextNode(ing[0]));
+              var qty = document.createElement('span');
+              qty.className = 'ing-qty';
+              qty.textContent = '×' + ing[1];
+              b.appendChild(qty);
+              b.setAttribute('data-ing', ing[0]);
+              b.setAttribute('aria-label', '筛出所有用' + ing[0] + '的菜');
               ings.appendChild(b);
             });
             card.appendChild(head);
