@@ -191,6 +191,12 @@
       .recipe-card .r-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
       .recipe-card .r-name { font-weight: 700; font-size: 15.5px; }
       .recipe-card .r-lv { flex: 0 0 auto; font-size: 12px; color: var(--ink-soft); }
+      .recipe-card .r-lv.shazhou {
+        color: var(--accent-dark); background: var(--accent-soft);
+        border-radius: 999px; padding: 1px 8px; font-weight: 700;
+      }
+      .recipe-card .r-note { margin-top: 3px; font-size: 13.5px; color: var(--ink-soft); }
+      .filter-label { font-size: 12.5px; color: var(--ink-soft); margin: 8px 2px 4px; }
       .recipe-card .r-ings { margin-top: 3px; font-size: 13.5px; color: var(--ink-soft); }
       .ing-tag {
         font: inherit; font-size: 13.5px; color: var(--ink);
@@ -319,7 +325,7 @@
 
       <header class="page-head">
         <h1>桃源回坑助手</h1>
-        <p>国服新手 / 回坑速查 · 12月17日更新：你现在 17 级，悬山桥已修好，萝卜旅行已开启，「百家同檐」今天开池</p>
+        <p>国服新手 / 回坑速查 · 12月17日更新：你现在 17 级，悬山桥已修好，萝卜旅行已开启，「百家同檐」今天开池；食谱已补齐 70 道，含九色鹿联名沙州食肆 21 道</p>
       </header>
 
       <nav class="anchors" aria-label="板块导航">
@@ -381,8 +387,8 @@
           <div class="label">正在进行 · 活动倒计时</div>
           <div class="act-row">
             <div>
-              <span class="a-name">「千壁遗梦」主题活动</span>
-              <span class="a-date">敦煌主题主活动，配套创物池与山遇「春度玉门关」</span>
+              <span class="a-name">「千壁遗梦」主题活动 · 九色鹿联名</span>
+              <span class="a-date">敦煌主题主活动，配套创物池与山遇「春度玉门关」；活动玩法「沙州食肆」21 道菜已收录进下面食谱大全</span>
             </div>
             <span class="countdown">进行中</span>
           </div>
@@ -411,9 +417,9 @@
         </div>
 
         <div class="block">
-          <div class="label">查食谱 · 49 道（1–8 级）</div>
-          <input type="search" id="recipeSearch" class="search-input" placeholder="搜菜名或食材，如：鸡蛋、豆腐、鱼…" aria-label="搜索食谱" />
-          <div class="hint">点菜卡上的食材，也能筛出所有用它的菜。</div>
+          <div class="label">查食谱 · 70 道（家常 49 道 + 沙州食肆 21 道）</div>
+          <input type="search" id="recipeSearch" class="search-input" placeholder="搜菜名或食材，如：鸡蛋、豆腐、沙葱、樱桃…" aria-label="搜索食谱" />
+          <div class="hint">家常 1–8 级和九色鹿联名沙州食肆都在这一个库里；点菜卡上的食材，也能筛出所有用它的菜。</div>
         </div>
 
       </div>
@@ -451,8 +457,8 @@
 
       <!-- ===== recipes ===== -->
       <section id="recipes">
-        <h2 class="sec">食谱大全</h2>
-        <p class="sec-sub">先在食肆「研究食谱」解锁，再用食材烹饪。每道菜都标了做一份的准确用量。</p>
+        <h2 class="sec">食谱大全 · 70 道</h2>
+        <p class="sec-sub">家常 49 道（1–8 级）：先在食肆「研究食谱」解锁，再用食材烹饪，每道都标了做一份的准确用量。另有九色鹿联名「千壁遗梦」活动玩法<b>沙州食肆 21 道</b>，按普品 / 良品 / 妙品 / 珍品分品级，材料每种 ×1。两边共用同一个搜索，点食材也能跨分类筛。</p>
 
         <div class="highlight">
           <h3>蛋黄酥 <span class="tag-hot">朱敬儒最爱</span></h3>
@@ -465,21 +471,33 @@
           </ul>
         </div>
 
-        <div class="level-filters" id="levelFilters" role="group" aria-label="按等级筛选">
-          <button type="button" class="active" data-level="0">全部</button>
-          <button type="button" data-level="1">1 级</button>
-          <button type="button" data-level="2">2 级</button>
-          <button type="button" data-level="3">3 级</button>
-          <button type="button" data-level="4">4 级</button>
-          <button type="button" data-level="5">5 级</button>
-          <button type="button" data-level="6">6 级</button>
-          <button type="button" data-level="7">7 级</button>
-          <button type="button" data-level="8">8 级</button>
+        <div class="level-filters" id="levelFilters" role="group" aria-label="按分类和等级筛选">
+          <button type="button" class="active" data-filter="all">全部 70 道</button>
+          <button type="button" data-filter="home">家常 49 道</button>
+          <button type="button" data-filter="shazhou">九色鹿联名 · 沙州食肆 21 道</button>
+        </div>
+        <div class="filter-label">家常按等级</div>
+        <div class="level-filters" id="homeLevelFilters" role="group" aria-label="家常菜按等级筛选">
+          <button type="button" data-filter="1">1 级</button>
+          <button type="button" data-filter="2">2 级</button>
+          <button type="button" data-filter="3">3 级</button>
+          <button type="button" data-filter="4">4 级</button>
+          <button type="button" data-filter="5">5 级</button>
+          <button type="button" data-filter="6">6 级</button>
+          <button type="button" data-filter="7">7 级</button>
+          <button type="button" data-filter="8">8 级</button>
+        </div>
+        <div class="filter-label">沙州食肆按品级</div>
+        <div class="level-filters" id="shazhouGradeFilters" role="group" aria-label="沙州食肆按品级筛选">
+          <button type="button" data-filter="pu">普品 3 道</button>
+          <button type="button" data-filter="liang">良品 8 道</button>
+          <button type="button" data-filter="miao">妙品 5 道</button>
+          <button type="button" data-filter="zhen">珍品 5 道</button>
         </div>
         <div class="recipe-count" id="recipeCount"></div>
         <div class="recipe-grid" id="recipeGrid"></div>
         <div id="recipeEmpty" class="empty-box" hidden>没找到符合的菜，换个关键词试试。<br /><button type="button" class="clear-filter" id="clearFilter">清除筛选</button></div>
-        <p class="note">已逐道复核 49 道食谱的材料种类与数量：黄焖鸡是鸡肉×1 ＋ 辣椒×2 ＋ 土豆×1 ＋ 香菇×1；麻花面粉数量已更正为面粉×2 ＋ 糖×1。以上均为做一份的用量；点食材名可筛出所有用它的菜。</p>
+        <p class="note">家常 49 道已逐道复核材料种类与数量：黄焖鸡是鸡肉×1 ＋ 辣椒×2 ＋ 土豆×1 ＋ 香菇×1；麻花面粉数量已更正为面粉×2 ＋ 糖×1。沙州食肆 21 道为九色鹿联名「千壁遗梦」活动菜，材料名按活动原名（如鸡腿肉、酸奶、牛乳），每种 ×1；其中「难吃的菜」配方不唯一，是失败 / 乱搭时出的，单放面粉也可出。以上均为做一份的用量；点食材名可筛出所有用它的菜。</p>
       </section>
 
       <!-- ===== villagers ===== -->
@@ -645,7 +663,7 @@
           <div class="panel">
             <h3>活动期加做</h3>
             <ul class="plain">
-              <li>主题活动任务：玥琅给得大方，能做多少做多少</li>
+              <li>主题活动任务：玥琅给得大方，能做多少做多少；九色鹿联名「千壁遗梦」的沙州食肆 21 道菜配方在上面食谱大全里，可按普/良/妙/珍筛选</li>
               <li>织线成画：到 12 月 31 日 02:00，每天耗体力打几关</li>
               <li>创物返场：此梦徽安已于 12 月 16 日结束；百家同檐 12 月 17 日已开池，到 12 月 29 日</li>
               <li>装饰赛投票：顺手投，积少成多</li>
@@ -669,7 +687,7 @@
           <a href="https://www.taptap.cn/app/202416/strategy/entity-collection/416320" target="_blank" rel="noopener">TapTap 桃源攻略合集</a>
           里，玩到哪查哪。</p>
         <p>攻略内容更新于 2026 年 12 月 17 日，对应国服「鹿王九色 · 浮世同痕」版本；活动日期以游戏内公告为准。</p>
-        <p>数据来源：食谱配方整理自 17173《菜谱配方大全：最新 1-8 级食谱完整汇总》（2025-11-17）；村民喜好整理自村民喜好大全；钓鱼点鱼类分布整理自 17173 钓鱼点鱼类分布；赚钱与仙女湖要点整理自 TapTap 脱贫计划 / 仙女湖攻略合集；活动时间整理自 TapTap 官方活动日历与客服帖（织线成画、口令码、创物返场时间），农商小铺兑换内容整理自 qwdzw.cn。食材数量以游戏内为准。</p>
+        <p>数据来源：家常食谱配方整理自 17173《菜谱配方大全：最新 1-8 级食谱完整汇总》（2025-11-17）；沙州食肆 21 道整理自 TapTap 玩家攻略（九色鹿联名「千壁遗梦」活动，普/良/妙/珍品级与材料原名）；村民喜好整理自村民喜好大全；钓鱼点鱼类分布整理自 17173 钓鱼点鱼类分布；赚钱与仙女湖要点整理自 TapTap 脱贫计划 / 仙女湖攻略合集；活动时间整理自 TapTap 官方活动日历与客服帖（织线成画、口令码、创物返场时间），农商小铺兑换内容整理自 qwdzw.cn。食材数量以游戏内为准。</p>
       </footer>
 
     </div>
@@ -781,18 +799,60 @@
           { name: '油鸡枞', level: 8, ings: [['鸡菌', 1], ['辣椒', 1]] },
           { name: '蕈油面', level: 8, ings: [['香蕈', 1], ['面粉', 1]] },
           { name: '小鸡炖蘑菇', level: 8, ings: [['土菌', 1], ['鸡肉', 1]] },
-          { name: '桂圆枸杞膏', level: 8, ings: [['龙眼', 1], ['枸杞', 1]] }
+          { name: '桂圆枸杞膏', level: 8, ings: [['龙眼', 1], ['枸杞', 1]] },
+          // 九色鹿联名「千壁遗梦」· 沙州食肆 21 道：按普/良/妙/珍分品级，材料每种 ×1，材料名用活动原名。
+          { name: '甜胚子', cat: 'shazhou', grade: 'pu', gradeLabel: '普品', ings: [['水稻', 1]] },
+          { name: '乳饼', cat: 'shazhou', grade: 'pu', gradeLabel: '普品', ings: [['牛乳', 1]] },
+          { name: '难吃的菜', cat: 'shazhou', grade: 'pu', gradeLabel: '普品', ings: [], note: '配方不唯一：失败 / 乱搭时出，单放面粉也可出' },
+          { name: '孜然鸡肉串', cat: 'shazhou', grade: 'liang', gradeLabel: '良品', ings: [['鸡腿肉', 1], ['孜然', 1]] },
+          { name: '胡椒羊肉羹', cat: 'shazhou', grade: 'liang', gradeLabel: '良品', ings: [['胡椒', 1], ['羊肉', 1]] },
+          { name: '沙葱醋鸡', cat: 'shazhou', grade: 'liang', gradeLabel: '良品', ings: [['沙葱', 1], ['鸡腿肉', 1]] },
+          { name: '酸奶蜂蜜', cat: 'shazhou', grade: 'liang', gradeLabel: '良品', ings: [['酸奶', 1], ['蜂蜜', 1]] },
+          { name: '沙葱炒蛋', cat: 'shazhou', grade: 'liang', gradeLabel: '良品', ings: [['沙葱', 1], ['鸡蛋', 1]] },
+          { name: '甜气饼', cat: 'shazhou', grade: 'liang', gradeLabel: '良品', ings: [['面粉', 1], ['糖', 1]] },
+          { name: '芝麻胡饼', cat: 'shazhou', grade: 'liang', gradeLabel: '良品', ings: [['芝麻', 1], ['面粉', 1]] },
+          { name: '鸡汤面片', cat: 'shazhou', grade: 'liang', gradeLabel: '良品', ings: [['鸡腿肉', 1], ['面粉', 1]] },
+          { name: '金沙刀片鸡', cat: 'shazhou', grade: 'miao', gradeLabel: '妙品', ings: [['鸡肉', 1], ['鸡蛋', 1], ['盐', 1]] },
+          { name: '馓枝', cat: 'shazhou', grade: 'miao', gradeLabel: '妙品', ings: [['面粉', 1], ['芝麻', 1], ['盐', 1]] },
+          { name: '沙葱抓羊汤', cat: 'shazhou', grade: 'miao', gradeLabel: '妙品', ings: [['沙葱', 1], ['羊肉', 1], ['盐', 1]] },
+          { name: '樱桃毕罗', cat: 'shazhou', grade: 'miao', gradeLabel: '妙品', ings: [['面粉', 1], ['蜂蜜', 1], ['樱桃', 1]] },
+          { name: '泡儿油糕', cat: 'shazhou', grade: 'miao', gradeLabel: '妙品', ings: [['糖', 1], ['面粉', 1], ['芝麻', 1]] },
+          { name: '羊肉古楼子', cat: 'shazhou', grade: 'zhen', gradeLabel: '珍品', ings: [['孜然', 1], ['面粉', 1], ['羊肉', 1], ['胡椒', 1]] },
+          { name: '胡羊焖饼', cat: 'shazhou', grade: 'zhen', gradeLabel: '珍品', ings: [['面粉', 1], ['土豆', 1], ['沙葱', 1], ['羊肉', 1]] },
+          { name: '沙葱烤羊排', cat: 'shazhou', grade: 'zhen', gradeLabel: '珍品', ings: [['沙葱', 1], ['孜然', 1], ['羊肉', 1], ['胡椒', 1]] },
+          { name: '羊肉抓饭', cat: 'shazhou', grade: 'zhen', gradeLabel: '珍品', ings: [['水稻', 1], ['孜然', 1], ['土豆', 1], ['羊肉', 1]] },
+          { name: '樱桃酥山', cat: 'shazhou', grade: 'zhen', gradeLabel: '珍品', ings: [['糖', 1], ['牛乳', 1], ['蜂蜜', 1], ['樱桃', 1]] }
         ];
         var grid = document.getElementById('recipeGrid');
         var countEl = document.getElementById('recipeCount');
         var emptyEl = document.getElementById('recipeEmpty');
         var searchEl = document.getElementById('recipeSearch');
-        var filtersEl = document.getElementById('levelFilters');
-        var activeLevel = 0;
+        var filterGroups = [
+          document.getElementById('levelFilters'),
+          document.getElementById('homeLevelFilters'),
+          document.getElementById('shazhouGradeFilters')
+        ];
+        var activeFilter = 'all';
+        var FILTER_LABELS = {
+          all: '全部', home: '家常', shazhou: '九色鹿联名 · 沙州食肆',
+          pu: '沙州食肆 · 普品', liang: '沙州食肆 · 良品',
+          miao: '沙州食肆 · 妙品', zhen: '沙州食肆 · 珍品'
+        };
+
+        function inFilter(r) {
+          if (activeFilter === 'all') return true;
+          if (activeFilter === 'home') return r.cat !== 'shazhou';
+          if (activeFilter === 'shazhou') return r.cat === 'shazhou';
+          if (r.cat === 'shazhou') return r.grade === activeFilter;
+          return String(r.level) === activeFilter;
+        }
 
         function matches(r, q) {
           if (!q) return true;
           if (r.name.indexOf(q) !== -1) return true;
+          if (r.note && r.note.indexOf(q) !== -1) return true;
+          if (r.cat === 'shazhou' &&
+              ('沙州食肆九色鹿联名千壁遗梦' + r.gradeLabel).indexOf(q) !== -1) return true;
           for (var i = 0; i < r.ings.length; i++) {
             if (r.ings[i][0].indexOf(q) !== -1) return true;
           }
@@ -802,7 +862,7 @@
         function render() {
           var q = searchEl.value.trim();
           var list = RECIPES.filter(function (r) {
-            return (activeLevel === 0 || r.level === activeLevel) && matches(r, q);
+            return inFilter(r) && matches(r, q);
           });
           grid.innerHTML = '';
           list.forEach(function (r) {
@@ -814,12 +874,15 @@
             nm.className = 'r-name';
             nm.textContent = r.name;
             var lv = document.createElement('span');
-            lv.className = 'r-lv';
-            lv.textContent = r.level + ' 级';
+            lv.className = 'r-lv' + (r.cat === 'shazhou' ? ' shazhou' : '');
+            lv.textContent = r.cat === 'shazhou'
+              ? '沙州食肆 · ' + r.gradeLabel
+              : '家常 ' + r.level + ' 级';
             head.appendChild(nm);
             head.appendChild(lv);
             var ings = document.createElement('div');
-            ings.className = 'r-ings';
+            ings.className = r.ings.length ? 'r-ings' : 'r-note';
+            if (!r.ings.length && r.note) ings.textContent = r.note;
             r.ings.forEach(function (ing, i) {
               if (i > 0) ings.appendChild(document.createTextNode(' · '));
               var b = document.createElement('button');
@@ -838,22 +901,31 @@
             card.appendChild(ings);
             grid.appendChild(card);
           });
-          countEl.textContent = '共 ' + list.length + ' 道' +
-            (activeLevel ? ' · ' + activeLevel + ' 级' : '') +
+          var filterLabel = FILTER_LABELS[activeFilter] || ('家常 ' + activeFilter + ' 级');
+          countEl.textContent = '共 ' + list.length + ' 道 · ' + filterLabel +
             (q ? ' · 含「' + q + '」' : '');
           emptyEl.hidden = list.length !== 0;
           grid.hidden = list.length === 0;
         }
 
-        searchEl.addEventListener('input', render);
-        filtersEl.addEventListener('click', function (e) {
-          var btn = e.target.closest('button[data-level]');
-          if (!btn) return;
-          activeLevel = parseInt(btn.getAttribute('data-level'), 10);
-          filtersEl.querySelectorAll('button').forEach(function (b) {
-            b.classList.toggle('active', b === btn);
+        function setActiveButton(btn) {
+          filterGroups.forEach(function (group) {
+            if (!group) return;
+            group.querySelectorAll('button[data-filter]').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
           });
-          render();
+        }
+        searchEl.addEventListener('input', render);
+        filterGroups.forEach(function (group) {
+          if (!group) return;
+          group.addEventListener('click', function (e) {
+            var btn = e.target.closest('button[data-filter]');
+            if (!btn) return;
+            activeFilter = btn.getAttribute('data-filter');
+            setActiveButton(btn);
+            render();
+          });
         });
         grid.addEventListener('click', function (e) {
           var tag = e.target.closest('.ing-tag');
@@ -864,10 +936,8 @@
         });
         document.getElementById('clearFilter').addEventListener('click', function () {
           searchEl.value = '';
-          activeLevel = 0;
-          filtersEl.querySelectorAll('button').forEach(function (b) {
-            b.classList.toggle('active', b.getAttribute('data-level') === '0');
-          });
+          activeFilter = 'all';
+          setActiveButton(document.querySelector('#levelFilters button[data-filter="all"]'));
           render();
         });
         render();
