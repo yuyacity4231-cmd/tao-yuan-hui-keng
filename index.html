@@ -312,6 +312,20 @@
       .row-line .r-main span { display: block; font-size: 12.5px; color: var(--ink-soft); }
       .row-line .r-side { flex: 0 0 auto; font-size: 13.5px; color: var(--accent-dark); font-weight: 600; white-space: nowrap; }
 
+      /* miaoyu shicai poem answers */
+      .poem-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+      @media (min-width: 700px) { .poem-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1100px) { .poem-grid { grid-template-columns: repeat(3, 1fr); } }
+      .poem-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 8px; padding: 10px 13px;
+      }
+      .poem-card h3 { margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .poem-card .loc { font-size: 12.5px; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); border-radius: 999px; padding: 1px 9px; }
+      .poem-card ul { list-style: none; margin: 0; padding: 0; }
+      .poem-card li { font-size: 13.5px; line-height: 1.55; padding: 2px 0; }
+      .poem-card li + li { border-top: 1px solid var(--line); }
+
       footer {
         margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line);
         color: var(--ink-soft); font-size: 13px;
@@ -331,6 +345,7 @@
       <nav class="anchors" aria-label="板块导航">
         <a href="#codes">口令码</a>
         <a href="#level18">18级冲19</a>
+        <a href="#miaoyu">妙语诗才</a>
         <a href="#zhixian">织线成画</a>
         <a href="#recipes">食谱</a>
         <a href="#villagers">村民喜好</a>
@@ -387,6 +402,13 @@
           <div class="label">正在进行 · 活动倒计时</div>
           <div class="act-row">
             <div>
+              <span class="a-name">妙语诗才</span>
+              <span class="a-date">12月17日开始、持续3天，今天12月19日是最后一天，今晚至明天凌晨结束 · 答案见下方「妙语诗才」区块</span>
+            </div>
+            <span class="countdown" data-end="2026-12-19">今天最后一天</span>
+          </div>
+          <div class="act-row">
+            <div>
               <span class="a-name">「千壁遗梦」主题活动 · 九色鹿联名</span>
               <span class="a-date">敦煌主题主活动，配套创物池与山遇「春度玉门关」；活动玩法「沙州食肆」21 道菜已收录进下面食谱大全</span>
             </div>
@@ -437,8 +459,155 @@
             <li><b>5. 萝卜旅行轮换三地区：</b>鸡肉豆腐 → 华东、麻婆豆腐 → 西南、蛋黄酥 → 华南，轮着派，回来马上再派下一趟；旅行画册奖励的乙级建筑拿到就摆上，顺手涨舒适度。</li>
             <li><b>6. 生产队列别空转：</b>农田、工坊、食肆下线前都排满，订单菜和旅行菜（每道囤 5–10 份）提前备好，上线就能直接交、直接派。</li>
             <li><b>7. 提前补舒适度、留铜钱：</b>观星台要舒适度 2040、铜钱 3000。仓库里没摆出来的乙级建筑先摆上补舒适度；铜钱别花光，至少留出 3000 修观星台。</li>
-            <li><b>8. 活动顺手清：</b>「百家同檐」到 12 月 29 日、织线成画到 12 月 31 日 02:00，每天顺手打几关，别拖到月底赶工。</li>
+            <li><b>8. 活动顺手清：</b>今晚先清妙语诗才（最后一天），再清日常。「百家同檐」到 12 月 29 日、织线成画到 12 月 31 日 02:00，每天顺手打几关，别拖到月底赶工。</li>
           </ul>
+        </div>
+      </section>
+
+      <!-- ===== miaoyu shicai event (ends tonight 2026-12-19) ===== -->
+      <section id="miaoyu">
+        <div class="urgent">
+          <h2>📜 妙语诗才（12月17日 – 今晚至明天凌晨结束）</h2>
+          <p class="u-sub">今天 12 月 19 日是最后一天，今晚先清这个，再清日常。玩法：诗词连珠、组笔成字、成语接龙，提升童生等级领奖励；奖励有玎当、装扮碎片、头像、竹叶车、幻形、背饰。经验值会集成到下一期活动，没打完也不浪费。下面是诗词连珠 12 月六卷答案，每卷先看定位字，再照着接整句。</p>
+          <div class="poem-grid">
+            <div class="poem-card">
+              <h3>卷一 <span class="loc">定位字：至 / 夭 / 亦</span></h3>
+              <ul>
+                <li>精诚所至，金石为开</li>
+                <li>春种一粒粟，秋收万颗子</li>
+                <li>举头望明月，低头思故乡</li>
+                <li>世事一场大梦，人生几度秋凉</li>
+                <li>两个黄鹂鸣翠柳，一行白鹭上青天</li>
+                <li>离离原上草，一岁一枯荣</li>
+                <li>桃之夭夭，灼灼其华</li>
+                <li>海纳百川，有容乃大</li>
+                <li>投我以木瓜，报之以琼琚</li>
+                <li>本自同根生，相煎何太急</li>
+                <li>桃花潭水深千尺，不及汪伦送我情</li>
+                <li>山重水复疑无路，柳暗花明又一村</li>
+                <li>生当作人杰，死亦为鬼雄</li>
+                <li>一日不见，如三月兮</li>
+                <li>等闲识得东风面，万紫千红总是春</li>
+                <li>接天莲叶无穷碧，映日荷花别样红</li>
+                <li>执子之手，与子偕老</li>
+                <li>读书破万卷，下笔如有神</li>
+              </ul>
+            </div>
+            <div class="poem-card">
+              <h3>卷二 <span class="loc">定位字：光 / 亡 / 皎</span></h3>
+              <ul>
+                <li>一寸光阴一寸金，寸金难买寸光阴</li>
+                <li>有朋自远方来，不亦乐乎</li>
+                <li>种豆南山下，草盛豆苗稀</li>
+                <li>旧时王谢堂前燕，飞入寻常百姓家</li>
+                <li>鞠躬尽瘁，死而后已</li>
+                <li>天下兴亡，匹夫有责</li>
+                <li>野火烧不尽，春风吹又生</li>
+                <li>莫等闲，白了少年头空悲切</li>
+                <li>江南可采莲，莲叶何田田</li>
+                <li>莫愁前路无知己，天下谁人不识君</li>
+                <li>不知天上宫阙，今夕是何年</li>
+                <li>迢迢牵牛星，皎皎河汉女</li>
+                <li>柔情似水，佳期如梦</li>
+                <li>物是人非事事休，欲语泪先流</li>
+                <li>晚来天欲雪，能饮一杯无</li>
+                <li>人生如逆旅，我亦是行人</li>
+                <li>忽如一夜春风来，千树万树梨花开</li>
+              </ul>
+            </div>
+            <div class="poem-card">
+              <h3>卷三 <span class="loc">定位字：知 / 清 / 从</span></h3>
+              <ul>
+                <li>知之为知之，不知为不知</li>
+                <li>白日依山尽，黄河入海流</li>
+                <li>会当凌绝顶，一览众山小</li>
+                <li>春眠不觉晓，处处闻啼鸟</li>
+                <li>采菊东篱下，悠然见南山</li>
+                <li>先天下之忧而忧，后天下之乐而乐</li>
+                <li>明月松间照，清泉石上流</li>
+                <li>大漠孤烟直，长河落日圆</li>
+                <li>千山鸟飞绝，万径人踪灭</li>
+                <li>但愿人长久，千里共婵娟</li>
+                <li>红豆生南国，春来发几枝</li>
+                <li>天生我材必有用，千金散尽还复来</li>
+                <li>天地玄黄，宇宙洪荒</li>
+                <li>露从今夜白，月是故乡明</li>
+                <li>危楼高百尺，手可摘星辰</li>
+                <li>柴门闻犬吠，风雪夜归人</li>
+                <li>儿童相见不相识，笑问客从何处来</li>
+                <li>枯藤老树昏鸦，小桥流水人家</li>
+              </ul>
+            </div>
+            <div class="poem-card">
+              <h3>卷四 <span class="loc">定位字：知 / 乡 / 不</span></h3>
+              <ul>
+                <li>谁知盘中餐粒粒皆辛苦</li>
+                <li>海纳百川，有容乃大</li>
+                <li>无言独上西楼，月如钩</li>
+                <li>十年生死两茫茫，不思量自难忘</li>
+                <li>一寸光阴一寸金，寸金难买寸光阴</li>
+                <li>海上生明月，天涯共此时</li>
+                <li>露从今夜白，月是故乡明</li>
+                <li>天苍苍野茫茫，风吹草低见牛羊</li>
+                <li>蓦然回首，那人却在灯火阑珊处</li>
+                <li>君子坦荡荡，小人长戚戚</li>
+                <li>老骥伏枥，志在千里</li>
+                <li>遥知不是雪，为有暗香来</li>
+                <li>桃之夭夭，灼灼其华</li>
+                <li>只在此山中，云深不知处</li>
+                <li>姑苏城外寒山寺，夜半钟声到客船</li>
+                <li>青箬笠，绿蓑衣，斜风细雨不须归</li>
+                <li>学而时习之，不亦说乎</li>
+                <li>谁言寸草心，报得三春晖</li>
+              </ul>
+            </div>
+            <div class="poem-card">
+              <h3>卷五 <span class="loc">定位字：银 / 不 / 君</span></h3>
+              <ul>
+                <li>飞流直下三千尺，疑是银河落九天</li>
+                <li>千里之行，始于足下</li>
+                <li>孤舟蓑笠翁，独钓寒江雪</li>
+                <li>好雨知时节，当春乃发生</li>
+                <li>人有悲欢离合，月有阴晴圆缺</li>
+                <li>白日依山尽，黄河入海流</li>
+                <li>天时不如地利，地利不如人和</li>
+                <li>清明时节雨纷纷，路上行人欲断魂</li>
+                <li>关关雎鸠，在河之洲</li>
+                <li>相看两不厌，只有敬亭山</li>
+                <li>白毛浮绿水，红掌拨清波</li>
+                <li>只要功夫深，铁杵磨成针</li>
+                <li>正是江南好风景，落花时节又逢君</li>
+                <li>唧唧复唧唧，木兰当户织</li>
+                <li>寒来暑往，秋收冬藏</li>
+                <li>青青子衿，悠悠我心</li>
+                <li>落红不是无情物，化作春泥更护花</li>
+                <li>一去二三里，烟村四五家</li>
+              </ul>
+            </div>
+            <div class="poem-card">
+              <h3>卷六 <span class="loc">定位字：鹅 / 高 / 夕</span></h3>
+              <ul>
+                <li>鹅，鹅，鹅，曲项向天歌</li>
+                <li>梅须逊雪三分白，雪却输梅一段香</li>
+                <li>春花秋月何时了？往事知多少</li>
+                <li>温故而知新，可以为师矣</li>
+                <li>海内存知己，天涯若比邻</li>
+                <li>路遥知马力，日久见人心</li>
+                <li>高堂明镜悲白发，朝如青丝暮成雪</li>
+                <li>得道者多助，失道者寡助</li>
+                <li>少壮不努力，老大徒伤悲</li>
+                <li>床前明月光，疑是地上霜</li>
+                <li>慈母手中线，游子身上衣</li>
+                <li>野火烧不尽，春风吹又生</li>
+                <li>山重水复疑无路，柳暗花明又一村</li>
+                <li>夕阳无限好，只是近黄昏</li>
+                <li>小荷才露尖尖角，早有蜻蜓立上头</li>
+                <li>但愿人长久，千里共婵娟</li>
+                <li>江南好，风景旧曾谙</li>
+                <li>三十六计，走为上计</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -688,7 +857,7 @@
           <a href="https://www.taptap.cn/app/202416/strategy/entity-collection/416320" target="_blank" rel="noopener">TapTap 桃源攻略合集</a>
           里，玩到哪查哪。</p>
         <p>攻略内容更新于 2026 年 12 月 19 日，对应国服「鹿王九色 · 浮世同痕」版本；活动日期以游戏内公告为准。</p>
-        <p>数据来源：家常食谱配方整理自 17173《菜谱配方大全：最新 1-8 级食谱完整汇总》（2025-11-17）；沙州食肆 21 道整理自 TapTap 玩家攻略（九色鹿联名「千壁遗梦」活动，普/良/妙/珍品级与材料原名）；村民喜好整理自村民喜好大全；钓鱼点鱼类分布整理自 17173 钓鱼点鱼类分布；赚钱与仙女湖要点整理自 TapTap 脱贫计划 / 仙女湖攻略合集；活动时间整理自 TapTap 官方活动日历与客服帖（织线成画、口令码、创物返场时间），农商小铺兑换内容整理自 qwdzw.cn。食材数量以游戏内为准。</p>
+        <p>数据来源：家常食谱配方整理自 17173《菜谱配方大全：最新 1-8 级食谱完整汇总》（2025-11-17）；沙州食肆 21 道整理自 TapTap 玩家攻略（九色鹿联名「千壁遗梦」活动，普/良/妙/珍品级与材料原名）；村民喜好整理自村民喜好大全；钓鱼点鱼类分布整理自 17173 钓鱼点鱼类分布；赚钱与仙女湖要点整理自 TapTap 脱贫计划 / 仙女湖攻略合集；活动时间整理自 TapTap 官方活动日历与客服帖（织线成画、口令码、创物返场时间），农商小铺兑换内容整理自 qwdzw.cn。妙语诗才活动信息来自官方桃源客服驿站 <a href="https://www.taptap.cn/moment/881872547686124137" target="_blank" rel="noopener">TapTap 帖（关联帖）</a>；诗词连珠 12 月答案来自<a href="https://www.dianjingfeng.com/gl/96450.html" target="_blank" rel="noopener">电竞风</a>。食材数量以游戏内为准。</p>
       </footer>
 
     </div>
