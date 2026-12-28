@@ -332,6 +332,39 @@
       }
       footer a { color: var(--accent-dark); font-weight: 600; }
       footer p { margin: 5px 0; }
+
+      /* ---------- first-screen status ---------- */
+      .wrap{padding-top:10px}
+      header.page-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+      header.page-head h1{font-size:20px}
+      header.page-head p{font-size:12.5px}
+      nav.anchors{flex-wrap:nowrap;overflow-x:auto;margin-top:8px;padding:6px 16px;scrollbar-width:none}
+      nav.anchors::-webkit-scrollbar{display:none}
+      nav.anchors a{flex:0 0 auto;min-height:30px;padding:3px 11px;font-size:13px}
+      .status{margin-top:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+      .status .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+      .status .main{grid-column:1/-1;background:var(--accent-soft);border-color:var(--accent);display:flex;align-items:center;gap:14px}
+      .status .lv{font-size:34px;font-weight:800;line-height:1;color:var(--accent-dark);white-space:nowrap}
+      .status .lv small{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-top:4px}
+      .status .today{font-size:17px;font-weight:700;line-height:1.35}
+      .status .today span{display:block;font-size:13px;font-weight:400;color:var(--ink-soft)}
+      .status .when{font-size:12px;color:var(--ink-soft);font-weight:700}
+      .status .what{font-size:16px;font-weight:700;line-height:1.3;margin-top:2px}
+      .status .deadline{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+      .quick{margin-top:8px;gap:8px}
+      @media(min-width:860px){.quick{grid-template-columns:1fr 1fr}.quick .block.wide{grid-column:1/-1}}
+      .block{padding:10px 12px;border-radius:12px}
+      .codes-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+      .code-item{padding:5px 0}
+      .code-row .code-text{font-size:13.5px;line-height:1.3}
+      .code-row .copy-btn{min-height:32px;padding:4px 10px;font-size:13px}
+      .code-item .rewards{font-size:11px;line-height:1.35}
+      ul.today{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+      ul.today li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px 7px 30px;position:relative;font-size:13.5px;font-weight:600;cursor:pointer;user-select:none}
+      ul.today li::before{content:"";position:absolute;left:9px;top:10px;width:13px;height:13px;border:2px solid var(--accent);border-radius:4px;background:var(--surface)}
+      ul.today li.done{color:var(--ink-soft);text-decoration:line-through}
+      ul.today li.done::before{background:var(--accent)}
+      @media(max-width:420px){.status .lv{font-size:28px}.status .today{font-size:15.5px}.status .what{font-size:14px}.codes-grid{grid-template-columns:1fr 1fr;gap:0 8px}}
     </style>
   </head>
   <body>
@@ -339,8 +372,18 @@
 
       <header class="page-head">
         <h1>桃源回坑助手</h1>
-        <p>国服新手 / 回坑速查 · 12月28日更新：你今早已到 20 级，桃源乡已可进，去渔铺找虞来交丙丁鱼刷好感 2 级解锁更换鱼竿 + 自动钓鱼；「百家同檐」12月29日结束，隔天 12月30日新版本「雪趣同行」上线，「织线成画」12月31日 02:00 结束，「龙游侠隐」开池到 2027年1月27日；食谱 70 道，含九色鹿联名沙州食肆 21 道</p>
+        <p>国服速查 · 12月28日更新 · 食谱70道</p>
       </header>
+
+
+      <div class="status" aria-label="当前状态">
+        <div class="card main"><div class="lv">20级<small>今早刚到</small></div><div class="today">今天先做：渔铺找虞来，交丙丁鱼<span>桃源乡已可进 · 好感2级解锁更换鱼竿+自动钓鱼，甲乙鱼别交</span></div></div>
+        <div class="deadline">
+          <div class="card"><div class="when">明天 12月29日</div><div class="what">百家同檐结束</div></div>
+          <div class="card"><div class="when">12月30日</div><div class="what">雪趣同行上线</div></div>
+          <div class="card"><div class="when">12月31日 02:00</div><div class="what">织线成画结束</div></div>
+        </div>
+      </div>
 
       <nav class="anchors" aria-label="板块导航">
         <a href="#codes">口令码</a>
@@ -360,7 +403,8 @@
       <div class="quick" id="codes">
 
         <div class="block">
-          <div class="label">口令码 · 头像 → 设置 → 政策 → 兑换码</div>
+          <div class="label">口令码 · 点复制 · 头像 → 设置 → 政策 → 兑换码</div>
+          <div class="codes-grid">
           <div class="code-item">
             <div class="code-row">
               <span class="code-text">九色鹿来桃源过日子了</span>
@@ -396,10 +440,25 @@
             </div>
             <div class="rewards">11月的旧码，可能已过期 · 玎珰 ×10 · 荠菜/香菇/苦瓜/木耳/香椿各 ×3</div>
           </div>
+          </div>
           <div class="rewards">上面 5 个口令码 12月26日已复核，未发现比 12月11日两个头像码更新的可信口令码；抖音上流传的「很多口令」多半是旧码，或先到先得的一次性字母码，领过、过期就兑不了。</div>
         </div>
 
+
         <div class="block">
+          <div class="label">今天清单 · 点一下打勾（不保存）</div>
+          <ul class="today" id="todayList">
+            <li>渔铺交丙丁鱼</li>
+            <li>桃源同裳捐乡票</li>
+            <li>订单交满20单</li>
+            <li>请村民吃饭×3</li>
+            <li>蒲公英+萝卜旅行</li>
+            <li>观星3次+祈愿灯</li>
+          </ul>
+          <div class="hint">详细说明在下方「20级桃源乡」。</div>
+        </div>
+
+        <div class="block wide">
           <div class="label">正在进行 · 活动倒计时</div>
           <div class="act-row">
             <div>
@@ -1231,7 +1290,7 @@
       // Toggleable checklists (level-19 first day + zhixian event):
       // click an item to toggle a visual check (not saved).
       (function () {
-        ['level19List', 'dongzhiList', 'zhixianList'].forEach(function (id) {
+        ['todayList', 'level19List', 'dongzhiList', 'zhixianList', 'xuequList'].forEach(function (id) {
           var list = document.getElementById(id);
           if (!list) return;
           list.addEventListener('click', function (e) {
